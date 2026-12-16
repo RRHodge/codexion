@@ -1,0 +1,1644 @@
+codexion test run - Fri Dec 11 04:15:26 PM EAT 2026
+BIN=./codexion MODE=full TIMEOUT=60 TOL=15 REPEAT=5 VALGRIND=0
+host: Linux c1r9s6.42antananarivo.mg 5.15.0-204-generic #214-Ubuntu SMP Fri Nov 6 00:52:52 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+=============== 1. Nombre d'arguments (attendu : usage + rc 1) ===============
+[1] PASS PARSE_ERR "0 argument(s)" rc=1 11ms
+      cmd:  ./codexion
+[2] PASS PARSE_ERR "1 argument(s)" rc=1 9ms
+      cmd:  ./codexion '5'
+[3] PASS PARSE_ERR "2 argument(s)" rc=1 8ms
+      cmd:  ./codexion '5' '1000'
+[4] PASS PARSE_ERR "3 argument(s)" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20'
+[5] PASS PARSE_ERR "4 argument(s)" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20'
+[6] PASS PARSE_ERR "5 argument(s)" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20'
+[7] PASS PARSE_ERR "6 argument(s)" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2'
+[8] PASS PARSE_ERR "7 argument(s)" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0'
+[9] PASS PARSE_ERR "9 arguments" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifo' 'extra'
+[10] PASS PARSE_ERR "10 arguments" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifo' '1' '2'
+[11] PASS PARSE_ERR "scheduler double" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifo' 'edf'
+[12] PASS PARSE_ERR "15 arguments" rc=1 9ms
+      cmd:  ./codexion '1' '2' '3' '4' '5' '6' '7' '8' '9' '10' '11' '12' '13' '14' '15'
+[13] PASS PARSE_ERR "-h" rc=1 9ms
+      cmd:  ./codexion '-h'
+[14] PASS PARSE_ERR "--help" rc=1 8ms
+      cmd:  ./codexion '--help'
+[15] PASS PARSE_ERR "help" rc=1 9ms
+      cmd:  ./codexion 'help'
+
+=============== 2. Valeurs invalides sur chaque position numerique (attendu : Error + rc 1) ===============
+[16] PASS PARSE_ERR "nb_coders = ''" rc=1 9ms
+      cmd:  ./codexion '' '1000' '20' '20' '20' '2' '0' 'fifo'
+[17] PASS PARSE_ERR "nb_coders = '-1'" rc=1 9ms
+      cmd:  ./codexion '-1' '1000' '20' '20' '20' '2' '0' 'fifo'
+[18] PASS PARSE_ERR "nb_coders = '-0'" rc=1 10ms
+      cmd:  ./codexion '-0' '1000' '20' '20' '20' '2' '0' 'fifo'
+[19] PASS PARSE_ERR "nb_coders = '+1'" rc=1 10ms
+      cmd:  ./codexion '+1' '1000' '20' '20' '20' '2' '0' 'fifo'
+[20] PASS PARSE_ERR "nb_coders = 'abc'" rc=1 9ms
+      cmd:  ./codexion 'abc' '1000' '20' '20' '20' '2' '0' 'fifo'
+[21] PASS PARSE_ERR "nb_coders = '1.5'" rc=1 9ms
+      cmd:  ./codexion '1.5' '1000' '20' '20' '20' '2' '0' 'fifo'
+[22] PASS PARSE_ERR "nb_coders = '1,5'" rc=1 8ms
+      cmd:  ./codexion '1,5' '1000' '20' '20' '20' '2' '0' 'fifo'
+[23] PASS PARSE_ERR "nb_coders = ' 5'" rc=1 9ms
+      cmd:  ./codexion ' 5' '1000' '20' '20' '20' '2' '0' 'fifo'
+[24] PASS PARSE_ERR "nb_coders = '5 '" rc=1 8ms
+      cmd:  ./codexion '5 ' '1000' '20' '20' '20' '2' '0' 'fifo'
+[25] PASS PARSE_ERR "nb_coders = '5a'" rc=1 9ms
+      cmd:  ./codexion '5a' '1000' '20' '20' '20' '2' '0' 'fifo'
+[26] PASS PARSE_ERR "nb_coders = 'a5'" rc=1 9ms
+      cmd:  ./codexion 'a5' '1000' '20' '20' '20' '2' '0' 'fifo'
+[27] PASS PARSE_ERR "nb_coders = '0x10'" rc=1 9ms
+      cmd:  ./codexion '0x10' '1000' '20' '20' '20' '2' '0' 'fifo'
+[28] PASS PARSE_ERR "nb_coders = '1e3'" rc=1 9ms
+      cmd:  ./codexion '1e3' '1000' '20' '20' '20' '2' '0' 'fifo'
+[29] PASS PARSE_ERR "nb_coders = '--5'" rc=1 9ms
+      cmd:  ./codexion '--5' '1000' '20' '20' '20' '2' '0' 'fifo'
+[30] PASS PARSE_ERR "nb_coders = 'O'" rc=1 9ms
+      cmd:  ./codexion 'O' '1000' '20' '20' '20' '2' '0' 'fifo'
+[31] PASS PARSE_ERR "nb_coders = '2147483648'" rc=1 9ms
+      cmd:  ./codexion '2147483648' '1000' '20' '20' '20' '2' '0' 'fifo'
+[32] PASS PARSE_ERR "nb_coders = '4294967296'" rc=1 9ms
+      cmd:  ./codexion '4294967296' '1000' '20' '20' '20' '2' '0' 'fifo'
+[33] PASS PARSE_ERR "nb_coders = '99999999999999999999999'" rc=1 5ms
+      cmd:  ./codexion '99999999999999999999999' '1000' '20' '20' '20' '2' '0' 'fifo'
+[34] PASS PARSE_ERR "nb_coders = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '-2147483649' '1000' '20' '20' '20' '2' '0' 'fifo'
+[35] PASS PARSE_ERR "nb_coders = '٣'" rc=1 9ms
+      cmd:  ./codexion '٣' '1000' '20' '20' '20' '2' '0' 'fifo'
+[36] PASS PARSE_ERR "nb_coders = '1_0'" rc=1 9ms
+      cmd:  ./codexion '1_0' '1000' '20' '20' '20' '2' '0' 'fifo'
+[37] PASS PARSE_ERR "nb_coders = '5;'" rc=1 10ms
+      cmd:  ./codexion '5;' '1000' '20' '20' '20' '2' '0' 'fifo'
+[38] PASS PARSE_ERR "nb_coders = '$(id)'" rc=1 8ms
+      cmd:  ./codexion '$(id)' '1000' '20' '20' '20' '2' '0' 'fifo'
+[39] PASS PARSE_ERR "time_to_burnout = ''" rc=1 9ms
+      cmd:  ./codexion '5' '' '20' '20' '20' '2' '0' 'fifo'
+[40] PASS PARSE_ERR "time_to_burnout = '-1'" rc=1 9ms
+      cmd:  ./codexion '5' '-1' '20' '20' '20' '2' '0' 'fifo'
+[41] PASS PARSE_ERR "time_to_burnout = '-0'" rc=1 8ms
+      cmd:  ./codexion '5' '-0' '20' '20' '20' '2' '0' 'fifo'
+[42] PASS PARSE_ERR "time_to_burnout = '+1'" rc=1 10ms
+      cmd:  ./codexion '5' '+1' '20' '20' '20' '2' '0' 'fifo'
+[43] PASS PARSE_ERR "time_to_burnout = 'abc'" rc=1 9ms
+      cmd:  ./codexion '5' 'abc' '20' '20' '20' '2' '0' 'fifo'
+[44] PASS PARSE_ERR "time_to_burnout = '1.5'" rc=1 9ms
+      cmd:  ./codexion '5' '1.5' '20' '20' '20' '2' '0' 'fifo'
+[45] PASS PARSE_ERR "time_to_burnout = '1,5'" rc=1 9ms
+      cmd:  ./codexion '5' '1,5' '20' '20' '20' '2' '0' 'fifo'
+[46] PASS PARSE_ERR "time_to_burnout = ' 5'" rc=1 8ms
+      cmd:  ./codexion '5' ' 5' '20' '20' '20' '2' '0' 'fifo'
+[47] PASS PARSE_ERR "time_to_burnout = '5 '" rc=1 8ms
+      cmd:  ./codexion '5' '5 ' '20' '20' '20' '2' '0' 'fifo'
+[48] PASS PARSE_ERR "time_to_burnout = '5a'" rc=1 8ms
+      cmd:  ./codexion '5' '5a' '20' '20' '20' '2' '0' 'fifo'
+[49] PASS PARSE_ERR "time_to_burnout = 'a5'" rc=1 8ms
+      cmd:  ./codexion '5' 'a5' '20' '20' '20' '2' '0' 'fifo'
+[50] PASS PARSE_ERR "time_to_burnout = '0x10'" rc=1 9ms
+      cmd:  ./codexion '5' '0x10' '20' '20' '20' '2' '0' 'fifo'
+[51] PASS PARSE_ERR "time_to_burnout = '1e3'" rc=1 9ms
+      cmd:  ./codexion '5' '1e3' '20' '20' '20' '2' '0' 'fifo'
+[52] PASS PARSE_ERR "time_to_burnout = '--5'" rc=1 8ms
+      cmd:  ./codexion '5' '--5' '20' '20' '20' '2' '0' 'fifo'
+[53] PASS PARSE_ERR "time_to_burnout = 'O'" rc=1 9ms
+      cmd:  ./codexion '5' 'O' '20' '20' '20' '2' '0' 'fifo'
+[54] PASS PARSE_ERR "time_to_burnout = '2147483648'" rc=1 8ms
+      cmd:  ./codexion '5' '2147483648' '20' '20' '20' '2' '0' 'fifo'
+[55] PASS PARSE_ERR "time_to_burnout = '4294967296'" rc=1 9ms
+      cmd:  ./codexion '5' '4294967296' '20' '20' '20' '2' '0' 'fifo'
+[56] PASS PARSE_ERR "time_to_burnout = '99999999999999999999999'" rc=1 9ms
+      cmd:  ./codexion '5' '99999999999999999999999' '20' '20' '20' '2' '0' 'fifo'
+[57] PASS PARSE_ERR "time_to_burnout = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '5' '-2147483649' '20' '20' '20' '2' '0' 'fifo'
+[58] PASS PARSE_ERR "time_to_burnout = '٣'" rc=1 9ms
+      cmd:  ./codexion '5' '٣' '20' '20' '20' '2' '0' 'fifo'
+[59] PASS PARSE_ERR "time_to_burnout = '1_0'" rc=1 9ms
+      cmd:  ./codexion '5' '1_0' '20' '20' '20' '2' '0' 'fifo'
+[60] PASS PARSE_ERR "time_to_burnout = '5;'" rc=1 7ms
+      cmd:  ./codexion '5' '5;' '20' '20' '20' '2' '0' 'fifo'
+[61] PASS PARSE_ERR "time_to_burnout = '$(id)'" rc=1 8ms
+      cmd:  ./codexion '5' '$(id)' '20' '20' '20' '2' '0' 'fifo'
+[62] PASS PARSE_ERR "time_to_compile = ''" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '' '20' '20' '2' '0' 'fifo'
+[63] PASS PARSE_ERR "time_to_compile = '-1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '-1' '20' '20' '2' '0' 'fifo'
+[64] PASS PARSE_ERR "time_to_compile = '-0'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '-0' '20' '20' '2' '0' 'fifo'
+[65] PASS PARSE_ERR "time_to_compile = '+1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '+1' '20' '20' '2' '0' 'fifo'
+[66] PASS PARSE_ERR "time_to_compile = 'abc'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' 'abc' '20' '20' '2' '0' 'fifo'
+[67] PASS PARSE_ERR "time_to_compile = '1.5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '1.5' '20' '20' '2' '0' 'fifo'
+[68] PASS PARSE_ERR "time_to_compile = '1,5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '1,5' '20' '20' '2' '0' 'fifo'
+[69] PASS PARSE_ERR "time_to_compile = ' 5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' ' 5' '20' '20' '2' '0' 'fifo'
+[70] PASS PARSE_ERR "time_to_compile = '5 '" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '5 ' '20' '20' '2' '0' 'fifo'
+[71] PASS PARSE_ERR "time_to_compile = '5a'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '5a' '20' '20' '2' '0' 'fifo'
+[72] PASS PARSE_ERR "time_to_compile = 'a5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' 'a5' '20' '20' '2' '0' 'fifo'
+[73] PASS PARSE_ERR "time_to_compile = '0x10'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '0x10' '20' '20' '2' '0' 'fifo'
+[74] PASS PARSE_ERR "time_to_compile = '1e3'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '1e3' '20' '20' '2' '0' 'fifo'
+[75] PASS PARSE_ERR "time_to_compile = '--5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '--5' '20' '20' '2' '0' 'fifo'
+[76] PASS PARSE_ERR "time_to_compile = 'O'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' 'O' '20' '20' '2' '0' 'fifo'
+[77] PASS PARSE_ERR "time_to_compile = '2147483648'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '2147483648' '20' '20' '2' '0' 'fifo'
+[78] PASS PARSE_ERR "time_to_compile = '4294967296'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '4294967296' '20' '20' '2' '0' 'fifo'
+[79] PASS PARSE_ERR "time_to_compile = '99999999999999999999999'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '99999999999999999999999' '20' '20' '2' '0' 'fifo'
+[80] PASS PARSE_ERR "time_to_compile = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '-2147483649' '20' '20' '2' '0' 'fifo'
+[81] PASS PARSE_ERR "time_to_compile = '٣'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '٣' '20' '20' '2' '0' 'fifo'
+[82] PASS PARSE_ERR "time_to_compile = '1_0'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '1_0' '20' '20' '2' '0' 'fifo'
+[83] PASS PARSE_ERR "time_to_compile = '5;'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '5;' '20' '20' '2' '0' 'fifo'
+[84] PASS PARSE_ERR "time_to_compile = '$(id)'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '$(id)' '20' '20' '2' '0' 'fifo'
+[85] PASS PARSE_ERR "time_to_debug = ''" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '' '20' '2' '0' 'fifo'
+[86] PASS PARSE_ERR "time_to_debug = '-1'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '-1' '20' '2' '0' 'fifo'
+[87] PASS PARSE_ERR "time_to_debug = '-0'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '-0' '20' '2' '0' 'fifo'
+[88] PASS PARSE_ERR "time_to_debug = '+1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '+1' '20' '2' '0' 'fifo'
+[89] PASS PARSE_ERR "time_to_debug = 'abc'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' 'abc' '20' '2' '0' 'fifo'
+[90] PASS PARSE_ERR "time_to_debug = '1.5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '1.5' '20' '2' '0' 'fifo'
+[91] PASS PARSE_ERR "time_to_debug = '1,5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '1,5' '20' '2' '0' 'fifo'
+[92] PASS PARSE_ERR "time_to_debug = ' 5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' ' 5' '20' '2' '0' 'fifo'
+[93] PASS PARSE_ERR "time_to_debug = '5 '" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '5 ' '20' '2' '0' 'fifo'
+[94] PASS PARSE_ERR "time_to_debug = '5a'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '5a' '20' '2' '0' 'fifo'
+[95] PASS PARSE_ERR "time_to_debug = 'a5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' 'a5' '20' '2' '0' 'fifo'
+[96] PASS PARSE_ERR "time_to_debug = '0x10'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '0x10' '20' '2' '0' 'fifo'
+[97] PASS PARSE_ERR "time_to_debug = '1e3'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '1e3' '20' '2' '0' 'fifo'
+[98] PASS PARSE_ERR "time_to_debug = '--5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '--5' '20' '2' '0' 'fifo'
+[99] PASS PARSE_ERR "time_to_debug = 'O'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' 'O' '20' '2' '0' 'fifo'
+[100] PASS PARSE_ERR "time_to_debug = '2147483648'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '2147483648' '20' '2' '0' 'fifo'
+[101] PASS PARSE_ERR "time_to_debug = '4294967296'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '4294967296' '20' '2' '0' 'fifo'
+[102] PASS PARSE_ERR "time_to_debug = '99999999999999999999999'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '99999999999999999999999' '20' '2' '0' 'fifo'
+[103] PASS PARSE_ERR "time_to_debug = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '-2147483649' '20' '2' '0' 'fifo'
+[104] PASS PARSE_ERR "time_to_debug = '٣'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '٣' '20' '2' '0' 'fifo'
+[105] PASS PARSE_ERR "time_to_debug = '1_0'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '1_0' '20' '2' '0' 'fifo'
+[106] PASS PARSE_ERR "time_to_debug = '5;'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '5;' '20' '2' '0' 'fifo'
+[107] PASS PARSE_ERR "time_to_debug = '$(id)'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '$(id)' '20' '2' '0' 'fifo'
+[108] PASS PARSE_ERR "time_to_refactor = ''" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '' '2' '0' 'fifo'
+[109] PASS PARSE_ERR "time_to_refactor = '-1'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '-1' '2' '0' 'fifo'
+[110] PASS PARSE_ERR "time_to_refactor = '-0'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '-0' '2' '0' 'fifo'
+[111] PASS PARSE_ERR "time_to_refactor = '+1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '+1' '2' '0' 'fifo'
+[112] PASS PARSE_ERR "time_to_refactor = 'abc'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' 'abc' '2' '0' 'fifo'
+[113] PASS PARSE_ERR "time_to_refactor = '1.5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '1.5' '2' '0' 'fifo'
+[114] PASS PARSE_ERR "time_to_refactor = '1,5'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '1,5' '2' '0' 'fifo'
+[115] PASS PARSE_ERR "time_to_refactor = ' 5'" rc=1 6ms
+      cmd:  ./codexion '5' '1000' '20' '20' ' 5' '2' '0' 'fifo'
+[116] PASS PARSE_ERR "time_to_refactor = '5 '" rc=1 7ms
+      cmd:  ./codexion '5' '1000' '20' '20' '5 ' '2' '0' 'fifo'
+[117] PASS PARSE_ERR "time_to_refactor = '5a'" rc=1 4ms
+      cmd:  ./codexion '5' '1000' '20' '20' '5a' '2' '0' 'fifo'
+[118] PASS PARSE_ERR "time_to_refactor = 'a5'" rc=1 4ms
+      cmd:  ./codexion '5' '1000' '20' '20' 'a5' '2' '0' 'fifo'
+[119] PASS PARSE_ERR "time_to_refactor = '0x10'" rc=1 2ms
+      cmd:  ./codexion '5' '1000' '20' '20' '0x10' '2' '0' 'fifo'
+[120] PASS PARSE_ERR "time_to_refactor = '1e3'" rc=1 3ms
+      cmd:  ./codexion '5' '1000' '20' '20' '1e3' '2' '0' 'fifo'
+[121] PASS PARSE_ERR "time_to_refactor = '--5'" rc=1 2ms
+      cmd:  ./codexion '5' '1000' '20' '20' '--5' '2' '0' 'fifo'
+[122] PASS PARSE_ERR "time_to_refactor = 'O'" rc=1 4ms
+      cmd:  ./codexion '5' '1000' '20' '20' 'O' '2' '0' 'fifo'
+[123] PASS PARSE_ERR "time_to_refactor = '2147483648'" rc=1 6ms
+      cmd:  ./codexion '5' '1000' '20' '20' '2147483648' '2' '0' 'fifo'
+[124] PASS PARSE_ERR "time_to_refactor = '4294967296'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '4294967296' '2' '0' 'fifo'
+[125] PASS PARSE_ERR "time_to_refactor = '99999999999999999999999'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '99999999999999999999999' '2' '0' 'fifo'
+[126] PASS PARSE_ERR "time_to_refactor = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '-2147483649' '2' '0' 'fifo'
+[127] PASS PARSE_ERR "time_to_refactor = '٣'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '٣' '2' '0' 'fifo'
+[128] PASS PARSE_ERR "time_to_refactor = '1_0'" rc=1 7ms
+      cmd:  ./codexion '5' '1000' '20' '20' '1_0' '2' '0' 'fifo'
+[129] PASS PARSE_ERR "time_to_refactor = '5;'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '5;' '2' '0' 'fifo'
+[130] PASS PARSE_ERR "time_to_refactor = '$(id)'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '$(id)' '2' '0' 'fifo'
+[131] PASS PARSE_ERR "nb_compiles = ''" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '' '0' 'fifo'
+[132] PASS PARSE_ERR "nb_compiles = '-1'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '-1' '0' 'fifo'
+[133] PASS PARSE_ERR "nb_compiles = '-0'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '-0' '0' 'fifo'
+[134] PASS PARSE_ERR "nb_compiles = '+1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '+1' '0' 'fifo'
+[135] PASS PARSE_ERR "nb_compiles = 'abc'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' 'abc' '0' 'fifo'
+[136] PASS PARSE_ERR "nb_compiles = '1.5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '1.5' '0' 'fifo'
+[137] PASS PARSE_ERR "nb_compiles = '1,5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '1,5' '0' 'fifo'
+[138] PASS PARSE_ERR "nb_compiles = ' 5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' ' 5' '0' 'fifo'
+[139] PASS PARSE_ERR "nb_compiles = '5 '" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '5 ' '0' 'fifo'
+[140] PASS PARSE_ERR "nb_compiles = '5a'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '5a' '0' 'fifo'
+[141] PASS PARSE_ERR "nb_compiles = 'a5'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' 'a5' '0' 'fifo'
+[142] PASS PARSE_ERR "nb_compiles = '0x10'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '0x10' '0' 'fifo'
+[143] PASS PARSE_ERR "nb_compiles = '1e3'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '1e3' '0' 'fifo'
+[144] PASS PARSE_ERR "nb_compiles = '--5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '--5' '0' 'fifo'
+[145] PASS PARSE_ERR "nb_compiles = 'O'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' 'O' '0' 'fifo'
+[146] PASS PARSE_ERR "nb_compiles = '2147483648'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2147483648' '0' 'fifo'
+[147] PASS PARSE_ERR "nb_compiles = '4294967296'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '4294967296' '0' 'fifo'
+[148] PASS PARSE_ERR "nb_compiles = '99999999999999999999999'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '99999999999999999999999' '0' 'fifo'
+[149] PASS PARSE_ERR "nb_compiles = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '-2147483649' '0' 'fifo'
+[150] PASS PARSE_ERR "nb_compiles = '٣'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '٣' '0' 'fifo'
+[151] PASS PARSE_ERR "nb_compiles = '1_0'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '1_0' '0' 'fifo'
+[152] PASS PARSE_ERR "nb_compiles = '5;'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '5;' '0' 'fifo'
+[153] PASS PARSE_ERR "nb_compiles = '$(id)'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '$(id)' '0' 'fifo'
+[154] PASS PARSE_ERR "dongle_cooldown = ''" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '' 'fifo'
+[155] PASS PARSE_ERR "dongle_cooldown = '-1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '-1' 'fifo'
+[156] PASS PARSE_ERR "dongle_cooldown = '-0'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '-0' 'fifo'
+[157] PASS PARSE_ERR "dongle_cooldown = '+1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '+1' 'fifo'
+[158] PASS PARSE_ERR "dongle_cooldown = 'abc'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' 'abc' 'fifo'
+[159] PASS PARSE_ERR "dongle_cooldown = '1.5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '1.5' 'fifo'
+[160] PASS PARSE_ERR "dongle_cooldown = '1,5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '1,5' 'fifo'
+[161] PASS PARSE_ERR "dongle_cooldown = ' 5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' ' 5' 'fifo'
+[162] PASS PARSE_ERR "dongle_cooldown = '5 '" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '5 ' 'fifo'
+[163] PASS PARSE_ERR "dongle_cooldown = '5a'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '5a' 'fifo'
+[164] PASS PARSE_ERR "dongle_cooldown = 'a5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' 'a5' 'fifo'
+[165] PASS PARSE_ERR "dongle_cooldown = '0x10'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0x10' 'fifo'
+[166] PASS PARSE_ERR "dongle_cooldown = '1e3'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '1e3' 'fifo'
+[167] PASS PARSE_ERR "dongle_cooldown = '--5'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '--5' 'fifo'
+[168] PASS PARSE_ERR "dongle_cooldown = 'O'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' 'O' 'fifo'
+[169] PASS PARSE_ERR "dongle_cooldown = '2147483648'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '2147483648' 'fifo'
+[170] PASS PARSE_ERR "dongle_cooldown = '4294967296'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '4294967296' 'fifo'
+[171] PASS PARSE_ERR "dongle_cooldown = '99999999999999999999999'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '99999999999999999999999' 'fifo'
+[172] PASS PARSE_ERR "dongle_cooldown = '-2147483649'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '-2147483649' 'fifo'
+[173] PASS PARSE_ERR "dongle_cooldown = '٣'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '٣' 'fifo'
+[174] PASS PARSE_ERR "dongle_cooldown = '1_0'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '1_0' 'fifo'
+[175] PASS PARSE_ERR "dongle_cooldown = '5;'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '5;' 'fifo'
+[176] PASS PARSE_ERR "dongle_cooldown = '$(id)'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '$(id)' 'fifo'
+[177] PASS PARSE_ERR "tout est invalide" rc=1 8ms
+      cmd:  ./codexion 'a' 'b' 'c' 'd' 'e' 'f' 'g' 'h'
+[178] PASS PARSE_ERR "tous negatifs" rc=1 8ms
+      cmd:  ./codexion '-1' '-1' '-1' '-1' '-1' '-1' '-1' 'fifo'
+[179] PASS PARSE_ERR "tous vides" rc=1 8ms
+      cmd:  ./codexion '' '' '' '' '' '' '' ''
+
+=============== 3. Scheduler invalide (attendu : Error + rc 1) ===============
+[180] PASS PARSE_ERR "scheduler = ''" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' ''
+[181] PASS PARSE_ERR "scheduler = 'FIFO'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'FIFO'
+[182] PASS PARSE_ERR "scheduler = 'Fifo'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'Fifo'
+[183] PASS PARSE_ERR "scheduler = 'EDF'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'EDF'
+[184] PASS PARSE_ERR "scheduler = 'Edf'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'Edf'
+[185] PASS PARSE_ERR "scheduler = 'fifo '" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifo '
+[186] PASS PARSE_ERR "scheduler = ' fifo'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' ' fifo'
+[187] PASS PARSE_ERR "scheduler = ' edf'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' ' edf'
+[188] PASS PARSE_ERR "scheduler = 'edf '" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'edf '
+[189] PASS PARSE_ERR "scheduler = 'fifoo'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifoo'
+[190] PASS PARSE_ERR "scheduler = 'ed'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'ed'
+[191] PASS PARSE_ERR "scheduler = 'f'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'f'
+[192] PASS PARSE_ERR "scheduler = '0'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' '0'
+[193] PASS PARSE_ERR "scheduler = '1'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' '1'
+[194] PASS PARSE_ERR "scheduler = 'lifo'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'lifo'
+[195] PASS PARSE_ERR "scheduler = '-fifo'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' '-fifo'
+[196] PASS PARSE_ERR "scheduler = 'fifo\n'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifo\n'
+[197] PASS PARSE_ERR "scheduler = 'rr'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'rr'
+[198] PASS PARSE_ERR "scheduler = 'sjf'" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'sjf'
+[199] PASS PARSE_ERR "scheduler = 'fifo,edf'" rc=1 8ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '2' '0' 'fifo,edf'
+
+=============== 4. Bornes et cas limites ===============
+[200] PASS PARSE_ERR "0 coder" rc=1 9ms
+      cmd:  ./codexion '0' '1000' '20' '20' '20' '2' '0' 'fifo'
+[201] PASS PARSE_ERR "1 coder (impossible: 1 seul dongle)" rc=1 9ms
+      cmd:  ./codexion '1' '1000' '20' '20' '20' '2' '0' 'fifo'
+[202] PASS PARSE_ERR "1 coder edf" rc=1 8ms
+      cmd:  ./codexion '1' '1000' '20' '20' '20' '2' '0' 'edf'
+[203] PASS PARSE_ERR "1 coder + 0 compile (erreur prioritaire)" rc=1 9ms
+      cmd:  ./codexion '1' '1000' '20' '20' '20' '0' '0' 'fifo'
+[204] PASS PARSE_ERR "time_to_burnout = 0" rc=1 9ms
+      cmd:  ./codexion '5' '0' '20' '20' '20' '2' '0' 'fifo'
+[205] PASS PARSE_ERR "time_to_compile = 0" rc=1 9ms
+      cmd:  ./codexion '5' '1000' '0' '20' '20' '2' '0' 'fifo'
+[206] PASS PARSE_ERR "tout a zero" rc=1 9ms
+      cmd:  ./codexion '0' '0' '0' '0' '0' '0' '0' 'fifo'
+[207] PASS PARSE_ERR "erreur parsing + 0 compile" rc=1 9ms
+      cmd:  ./codexion '2' 'abc' '20' '20' '20' '0' '0' 'fifo'
+[208] PASS NOTHING "0 compile fifo" rc=0 9ms
+      cmd:  ./codexion '2' '1000' '20' '20' '20' '0' '0' 'fifo'
+[209] PASS NOTHING "0 compile edf" rc=0 9ms
+      cmd:  ./codexion '2' '1000' '20' '20' '20' '0' '0' 'edf'
+[210] PASS NOTHING "0 compile 5 coders" rc=0 9ms
+      cmd:  ./codexion '5' '1000' '20' '20' '20' '0' '0' 'fifo'
+[211] PASS NOTHING "0 compile 200 coders" rc=0 9ms
+      cmd:  ./codexion '200' '1000' '20' '20' '20' '0' '0' 'edf'
+[212] PASS NOTHING "0 compile + cooldown" rc=0 9ms
+      cmd:  ./codexion '4' '1000' '20' '20' '20' '0' '500' 'fifo'
+[213] PASS NOTHING "0 compile + valeurs INT_MAX" rc=0 9ms
+      cmd:  ./codexion '2' '2147483647' '2147483647' '2147483647' '2147483647' '0' '2147483647' 'fifo'
+[214] PASS NOTHING "0 compile zeros de tete" rc=0 9ms
+      cmd:  ./codexion '2' '1000' '20' '20' '20' '000' '0' 'fifo'
+[215] PASS OK "debug = 0" rc=0 108ms
+      cmd:  ./codexion '5' '1000' '20' '0' '20' '2' '0' 'fifo'
+[216] PASS OK "refactor = 0" rc=0 107ms
+      cmd:  ./codexion '5' '1000' '20' '20' '0' '2' '0' 'edf'
+[217] PASS OK "debug = refactor = 0" rc=0 110ms
+      cmd:  ./codexion '5' '1000' '20' '0' '0' '2' '0' 'fifo'
+[218] PASS OK "debug = refactor = 0 (2 coders)" rc=0 129ms
+      cmd:  ./codexion '2' '1000' '20' '0' '0' '3' '0' 'edf'
+[219] PASS OK "1 compile seulement" rc=0 69ms
+      cmd:  ./codexion '3' '1000' '20' '20' '20' '1' '0' 'fifo'
+[220] PASS OK "2 coders minimum" rc=0 170ms
+      cmd:  ./codexion '2' '1000' '20' '20' '20' '3' '0' 'fifo'
+[221] PASS OK "2 coders edf" rc=0 170ms
+      cmd:  ./codexion '2' '1000' '20' '20' '20' '3' '0' 'edf'
+[222] PASS OK "zeros de tete" rc=0 150ms
+      cmd:  ./codexion '05' '01000' '020' '020' '020' '02' '00' 'fifo'
+[223] PASS OK "zeros de tete (25 chiffres)" rc=0 110ms
+      cmd:  ./codexion '0000000000000000000002' '1000' '20' '20' '20' '2' '0' 'fifo'
+[224] PASS OK "burnout = INT_MAX" rc=0 109ms
+      cmd:  ./codexion '2' '2147483647' '20' '20' '20' '2' '0' 'fifo'
+[225] PASS OK "burnout = INT_MAX edf" rc=0 129ms
+      cmd:  ./codexion '3' '2147483647' '20' '20' '20' '2' '0' 'edf'
+[226] PASS OK "cooldown eleve mais tolere" rc=0 390ms
+      cmd:  ./codexion '2' '5000' '20' '20' '20' '2' '100' 'fifo'
+[227] PASS ACCEPT "compile = INT_MAX (accepte, tourne)" rc=124 60008ms
+      cmd:  ./codexion '2' '2147483647' '2147483647' '20' '20' '1' '0' 'fifo'
+[228] PASS ACCEPT "debug = INT_MAX" rc=0 49ms
+      cmd:  ./codexion '2' '2147483647' '20' '2147483647' '20' '1' '0' 'fifo'
+[229] PASS ACCEPT "refactor = INT_MAX" rc=0 49ms
+      cmd:  ./codexion '2' '2147483647' '20' '20' '2147483647' '1' '0' 'edf'
+[230] PASS ACCEPT "compiles = INT_MAX" rc=124 60008ms
+      cmd:  ./codexion '2' '2147483647' '20' '20' '20' '2147483647' '0' 'fifo'
+[231] PASS ACCEPT "tout INT_MAX" rc=1 9ms
+      cmd:  ./codexion '2147483647' '2147483647' '2147483647' '2147483647' '2147483647' '2147483647' '2147483647' 'fifo'
+[232] PASS ACCEPT "nb_coders = INT_MAX (malloc impossible ?)" rc=1 9ms
+      cmd:  ./codexion '2147483647' '1000' '20' '20' '20' '2' '0' 'edf'
+[233] PASS BURN "cooldown = INT_MAX -> burnout" rc=0 310ms
+      cmd:  ./codexion '2' '300' '50' '50' '50' '2' '2147483647' 'fifo'
+[234] PASS BURN "cooldown = INT_MAX -> burnout edf" rc=0 310ms
+      cmd:  ./codexion '2' '300' '50' '50' '50' '2' '2147483647' 'edf'
+
+=============== 5. Simulations qui DOIVENT reussir (matrice de combinaisons) ===============
+[235] PASS OK "N=2 fifo comp=20 deb=0 ref=0 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '1' '0' 'fifo'
+[236] PASS OK "N=2 fifo comp=20 deb=0 ref=0 cool=0 req=3" rc=0 129ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '3' '0' 'fifo'
+[237] PASS OK "N=2 fifo comp=20 deb=0 ref=0 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '1' '40' 'fifo'
+[238] PASS OK "N=2 fifo comp=20 deb=0 ref=0 cool=40 req=3" rc=0 329ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '3' '40' 'fifo'
+[239] PASS OK "N=2 fifo comp=20 deb=0 ref=30 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '1' '0' 'fifo'
+[240] PASS OK "N=2 fifo comp=20 deb=0 ref=30 cool=0 req=3" rc=0 147ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '3' '0' 'fifo'
+[241] PASS OK "N=2 fifo comp=20 deb=0 ref=30 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '1' '40' 'fifo'
+[242] PASS OK "N=2 fifo comp=20 deb=0 ref=30 cool=40 req=3" rc=0 328ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '3' '40' 'fifo'
+[243] PASS OK "N=2 fifo comp=20 deb=30 ref=0 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '1' '0' 'fifo'
+[244] PASS OK "N=2 fifo comp=20 deb=30 ref=0 cool=0 req=3" rc=0 148ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '3' '0' 'fifo'
+[245] PASS OK "N=2 fifo comp=20 deb=30 ref=0 cool=40 req=1" rc=0 86ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '1' '40' 'fifo'
+[246] PASS OK "N=2 fifo comp=20 deb=30 ref=0 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '3' '40' 'fifo'
+[247] PASS OK "N=2 fifo comp=20 deb=30 ref=30 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '1' '0' 'fifo'
+[248] PASS OK "N=2 fifo comp=20 deb=30 ref=30 cool=0 req=3" rc=0 207ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '3' '0' 'fifo'
+[249] PASS OK "N=2 fifo comp=20 deb=30 ref=30 cool=40 req=1" rc=0 86ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '1' '40' 'fifo'
+[250] PASS OK "N=2 fifo comp=20 deb=30 ref=30 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '3' '40' 'fifo'
+[251] PASS OK "N=2 fifo comp=60 deb=0 ref=0 cool=0 req=1" rc=0 128ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '1' '0' 'fifo'
+[252] PASS OK "N=2 fifo comp=60 deb=0 ref=0 cool=0 req=3" rc=0 367ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '3' '0' 'fifo'
+[253] PASS OK "N=2 fifo comp=60 deb=0 ref=0 cool=40 req=1" rc=0 169ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '1' '40' 'fifo'
+[254] PASS OK "N=2 fifo comp=60 deb=0 ref=0 cool=40 req=3" rc=0 567ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '3' '40' 'fifo'
+[255] PASS OK "N=2 fifo comp=60 deb=0 ref=30 cool=0 req=1" rc=0 129ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '1' '0' 'fifo'
+[256] PASS OK "N=2 fifo comp=60 deb=0 ref=30 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '3' '0' 'fifo'
+[257] PASS OK "N=2 fifo comp=60 deb=0 ref=30 cool=40 req=1" rc=0 170ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '1' '40' 'fifo'
+[258] PASS OK "N=2 fifo comp=60 deb=0 ref=30 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '3' '40' 'fifo'
+[259] PASS OK "N=2 fifo comp=60 deb=30 ref=0 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '1' '0' 'fifo'
+[260] PASS OK "N=2 fifo comp=60 deb=30 ref=0 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '3' '0' 'fifo'
+[261] PASS OK "N=2 fifo comp=60 deb=30 ref=0 cool=40 req=1" rc=0 170ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '1' '40' 'fifo'
+[262] PASS OK "N=2 fifo comp=60 deb=30 ref=0 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '3' '40' 'fifo'
+[263] PASS OK "N=2 fifo comp=60 deb=30 ref=30 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '1' '0' 'fifo'
+[264] PASS OK "N=2 fifo comp=60 deb=30 ref=30 cool=0 req=3" rc=0 369ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '3' '0' 'fifo'
+[265] PASS OK "N=2 fifo comp=60 deb=30 ref=30 cool=40 req=1" rc=0 170ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '1' '40' 'fifo'
+[266] PASS OK "N=2 fifo comp=60 deb=30 ref=30 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '3' '40' 'fifo'
+[267] PASS OK "N=2 edf comp=20 deb=0 ref=0 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '1' '0' 'edf'
+[268] PASS OK "N=2 edf comp=20 deb=0 ref=0 cool=0 req=3" rc=0 130ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '3' '0' 'edf'
+[269] PASS OK "N=2 edf comp=20 deb=0 ref=0 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '1' '40' 'edf'
+[270] PASS OK "N=2 edf comp=20 deb=0 ref=0 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '2' '4000' '20' '0' '0' '3' '40' 'edf'
+[271] PASS OK "N=2 edf comp=20 deb=0 ref=30 cool=0 req=1" rc=0 47ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '1' '0' 'edf'
+[272] PASS OK "N=2 edf comp=20 deb=0 ref=30 cool=0 req=3" rc=0 145ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '3' '0' 'edf'
+[273] PASS OK "N=2 edf comp=20 deb=0 ref=30 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '1' '40' 'edf'
+[274] PASS OK "N=2 edf comp=20 deb=0 ref=30 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '2' '4000' '20' '0' '30' '3' '40' 'edf'
+[275] PASS OK "N=2 edf comp=20 deb=30 ref=0 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '1' '0' 'edf'
+[276] PASS OK "N=2 edf comp=20 deb=30 ref=0 cool=0 req=3" rc=0 150ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '3' '0' 'edf'
+[277] PASS OK "N=2 edf comp=20 deb=30 ref=0 cool=40 req=1" rc=0 88ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '1' '40' 'edf'
+[278] PASS OK "N=2 edf comp=20 deb=30 ref=0 cool=40 req=3" rc=0 325ms
+      cmd:  ./codexion '2' '4000' '20' '30' '0' '3' '40' 'edf'
+[279] PASS OK "N=2 edf comp=20 deb=30 ref=30 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '1' '0' 'edf'
+[280] PASS OK "N=2 edf comp=20 deb=30 ref=30 cool=0 req=3" rc=0 210ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '3' '0' 'edf'
+[281] PASS OK "N=2 edf comp=20 deb=30 ref=30 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '1' '40' 'edf'
+[282] PASS OK "N=2 edf comp=20 deb=30 ref=30 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '2' '4000' '20' '30' '30' '3' '40' 'edf'
+[283] PASS OK "N=2 edf comp=60 deb=0 ref=0 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '1' '0' 'edf'
+[284] PASS OK "N=2 edf comp=60 deb=0 ref=0 cool=0 req=3" rc=0 371ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '3' '0' 'edf'
+[285] PASS OK "N=2 edf comp=60 deb=0 ref=0 cool=40 req=1" rc=0 169ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '1' '40' 'edf'
+[286] PASS OK "N=2 edf comp=60 deb=0 ref=0 cool=40 req=3" rc=0 568ms
+      cmd:  ./codexion '2' '4000' '60' '0' '0' '3' '40' 'edf'
+[287] PASS OK "N=2 edf comp=60 deb=0 ref=30 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '1' '0' 'edf'
+[288] PASS OK "N=2 edf comp=60 deb=0 ref=30 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '3' '0' 'edf'
+[289] PASS OK "N=2 edf comp=60 deb=0 ref=30 cool=40 req=1" rc=0 173ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '1' '40' 'edf'
+[290] PASS OK "N=2 edf comp=60 deb=0 ref=30 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '2' '4000' '60' '0' '30' '3' '40' 'edf'
+[291] PASS OK "N=2 edf comp=60 deb=30 ref=0 cool=0 req=1" rc=0 129ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '1' '0' 'edf'
+[292] PASS OK "N=2 edf comp=60 deb=30 ref=0 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '3' '0' 'edf'
+[293] PASS OK "N=2 edf comp=60 deb=30 ref=0 cool=40 req=1" rc=0 169ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '1' '40' 'edf'
+[294] PASS OK "N=2 edf comp=60 deb=30 ref=0 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '2' '4000' '60' '30' '0' '3' '40' 'edf'
+[295] PASS OK "N=2 edf comp=60 deb=30 ref=30 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '1' '0' 'edf'
+[296] PASS OK "N=2 edf comp=60 deb=30 ref=30 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '3' '0' 'edf'
+[297] PASS OK "N=2 edf comp=60 deb=30 ref=30 cool=40 req=1" rc=0 170ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '1' '40' 'edf'
+[298] PASS OK "N=2 edf comp=60 deb=30 ref=30 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '2' '4000' '60' '30' '30' '3' '40' 'edf'
+[299] PASS OK "N=3 fifo comp=20 deb=0 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '1' '0' 'fifo'
+[300] PASS OK "N=3 fifo comp=20 deb=0 ref=0 cool=0 req=3" rc=0 189ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '3' '0' 'fifo'
+[301] PASS OK "N=3 fifo comp=20 deb=0 ref=0 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '1' '40' 'fifo'
+[302] PASS OK "N=3 fifo comp=20 deb=0 ref=0 cool=40 req=3" rc=0 511ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '3' '40' 'fifo'
+[303] PASS OK "N=3 fifo comp=20 deb=0 ref=30 cool=0 req=1" rc=0 71ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '1' '0' 'fifo'
+[304] PASS OK "N=3 fifo comp=20 deb=0 ref=30 cool=0 req=3" rc=0 189ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '3' '0' 'fifo'
+[305] PASS OK "N=3 fifo comp=20 deb=0 ref=30 cool=40 req=1" rc=0 147ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '1' '40' 'fifo'
+[306] PASS OK "N=3 fifo comp=20 deb=0 ref=30 cool=40 req=3" rc=0 506ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '3' '40' 'fifo'
+[307] PASS OK "N=3 fifo comp=20 deb=30 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '1' '0' 'fifo'
+[308] PASS OK "N=3 fifo comp=20 deb=30 ref=0 cool=0 req=3" rc=0 190ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '3' '0' 'fifo'
+[309] PASS OK "N=3 fifo comp=20 deb=30 ref=0 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '1' '40' 'fifo'
+[310] PASS OK "N=3 fifo comp=20 deb=30 ref=0 cool=40 req=3" rc=0 509ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '3' '40' 'fifo'
+[311] PASS OK "N=3 fifo comp=20 deb=30 ref=30 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '1' '0' 'fifo'
+[312] PASS OK "N=3 fifo comp=20 deb=30 ref=30 cool=0 req=3" rc=0 229ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '3' '0' 'fifo'
+[313] PASS OK "N=3 fifo comp=20 deb=30 ref=30 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '1' '40' 'fifo'
+[314] PASS OK "N=3 fifo comp=20 deb=30 ref=30 cool=40 req=3" rc=0 510ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '3' '40' 'fifo'
+[315] PASS OK "N=3 fifo comp=60 deb=0 ref=0 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '1' '0' 'fifo'
+[316] PASS OK "N=3 fifo comp=60 deb=0 ref=0 cool=0 req=3" rc=0 550ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '3' '0' 'fifo'
+[317] PASS OK "N=3 fifo comp=60 deb=0 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '1' '40' 'fifo'
+[318] PASS OK "N=3 fifo comp=60 deb=0 ref=0 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '3' '40' 'fifo'
+[319] PASS OK "N=3 fifo comp=60 deb=0 ref=30 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '1' '0' 'fifo'
+[320] PASS OK "N=3 fifo comp=60 deb=0 ref=30 cool=0 req=3" rc=0 549ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '3' '0' 'fifo'
+[321] PASS OK "N=3 fifo comp=60 deb=0 ref=30 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '1' '40' 'fifo'
+[322] PASS OK "N=3 fifo comp=60 deb=0 ref=30 cool=40 req=3" rc=0 869ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '3' '40' 'fifo'
+[323] PASS OK "N=3 fifo comp=60 deb=30 ref=0 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '1' '0' 'fifo'
+[324] PASS OK "N=3 fifo comp=60 deb=30 ref=0 cool=0 req=3" rc=0 547ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '3' '0' 'fifo'
+[325] PASS OK "N=3 fifo comp=60 deb=30 ref=0 cool=40 req=1" rc=0 266ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '1' '40' 'fifo'
+[326] PASS OK "N=3 fifo comp=60 deb=30 ref=0 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '3' '40' 'fifo'
+[327] PASS OK "N=3 fifo comp=60 deb=30 ref=30 cool=0 req=1" rc=0 187ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '1' '0' 'fifo'
+[328] PASS OK "N=3 fifo comp=60 deb=30 ref=30 cool=0 req=3" rc=0 546ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '3' '0' 'fifo'
+[329] PASS OK "N=3 fifo comp=60 deb=30 ref=30 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '1' '40' 'fifo'
+[330] PASS OK "N=3 fifo comp=60 deb=30 ref=30 cool=40 req=3" rc=0 869ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '3' '40' 'fifo'
+[331] PASS OK "N=3 edf comp=20 deb=0 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '1' '0' 'edf'
+[332] PASS OK "N=3 edf comp=20 deb=0 ref=0 cool=0 req=3" rc=0 188ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '3' '0' 'edf'
+[333] PASS OK "N=3 edf comp=20 deb=0 ref=0 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '1' '40' 'edf'
+[334] PASS OK "N=3 edf comp=20 deb=0 ref=0 cool=40 req=3" rc=0 510ms
+      cmd:  ./codexion '3' '4000' '20' '0' '0' '3' '40' 'edf'
+[335] PASS OK "N=3 edf comp=20 deb=0 ref=30 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '1' '0' 'edf'
+[336] PASS OK "N=3 edf comp=20 deb=0 ref=30 cool=0 req=3" rc=0 190ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '3' '0' 'edf'
+[337] PASS OK "N=3 edf comp=20 deb=0 ref=30 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '1' '40' 'edf'
+[338] PASS OK "N=3 edf comp=20 deb=0 ref=30 cool=40 req=3" rc=0 510ms
+      cmd:  ./codexion '3' '4000' '20' '0' '30' '3' '40' 'edf'
+[339] PASS OK "N=3 edf comp=20 deb=30 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '1' '0' 'edf'
+[340] PASS OK "N=3 edf comp=20 deb=30 ref=0 cool=0 req=3" rc=0 189ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '3' '0' 'edf'
+[341] PASS OK "N=3 edf comp=20 deb=30 ref=0 cool=40 req=1" rc=0 151ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '1' '40' 'edf'
+[342] PASS OK "N=3 edf comp=20 deb=30 ref=0 cool=40 req=3" rc=0 509ms
+      cmd:  ./codexion '3' '4000' '20' '30' '0' '3' '40' 'edf'
+[343] PASS OK "N=3 edf comp=20 deb=30 ref=30 cool=0 req=1" rc=0 69ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '1' '0' 'edf'
+[344] PASS OK "N=3 edf comp=20 deb=30 ref=30 cool=0 req=3" rc=0 227ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '3' '0' 'edf'
+[345] PASS OK "N=3 edf comp=20 deb=30 ref=30 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '1' '40' 'edf'
+[346] PASS OK "N=3 edf comp=20 deb=30 ref=30 cool=40 req=3" rc=0 549ms
+      cmd:  ./codexion '3' '4000' '20' '30' '30' '3' '40' 'edf'
+[347] PASS OK "N=3 edf comp=60 deb=0 ref=0 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '1' '0' 'edf'
+[348] PASS OK "N=3 edf comp=60 deb=0 ref=0 cool=0 req=3" rc=0 550ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '3' '0' 'edf'
+[349] PASS OK "N=3 edf comp=60 deb=0 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '1' '40' 'edf'
+[350] PASS OK "N=3 edf comp=60 deb=0 ref=0 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '3' '4000' '60' '0' '0' '3' '40' 'edf'
+[351] PASS OK "N=3 edf comp=60 deb=0 ref=30 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '1' '0' 'edf'
+[352] PASS OK "N=3 edf comp=60 deb=0 ref=30 cool=0 req=3" rc=0 550ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '3' '0' 'edf'
+[353] PASS OK "N=3 edf comp=60 deb=0 ref=30 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '1' '40' 'edf'
+[354] PASS OK "N=3 edf comp=60 deb=0 ref=30 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '3' '4000' '60' '0' '30' '3' '40' 'edf'
+[355] PASS OK "N=3 edf comp=60 deb=30 ref=0 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '1' '0' 'edf'
+[356] PASS OK "N=3 edf comp=60 deb=30 ref=0 cool=0 req=3" rc=0 550ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '3' '0' 'edf'
+[357] PASS OK "N=3 edf comp=60 deb=30 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '1' '40' 'edf'
+[358] PASS OK "N=3 edf comp=60 deb=30 ref=0 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '3' '4000' '60' '30' '0' '3' '40' 'edf'
+[359] PASS OK "N=3 edf comp=60 deb=30 ref=30 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '1' '0' 'edf'
+[360] PASS OK "N=3 edf comp=60 deb=30 ref=30 cool=0 req=3" rc=0 610ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '3' '0' 'edf'
+[361] PASS OK "N=3 edf comp=60 deb=30 ref=30 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '1' '40' 'edf'
+[362] PASS OK "N=3 edf comp=60 deb=30 ref=30 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '3' '4000' '60' '30' '30' '3' '40' 'edf'
+[363] PASS OK "N=4 fifo comp=20 deb=0 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '1' '0' 'fifo'
+[364] PASS OK "N=4 fifo comp=20 deb=0 ref=0 cool=0 req=3" rc=0 250ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '3' '0' 'fifo'
+[365] PASS OK "N=4 fifo comp=20 deb=0 ref=0 cool=40 req=1" rc=0 210ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '1' '40' 'fifo'
+[366] PASS OK "N=4 fifo comp=20 deb=0 ref=0 cool=40 req=3" rc=0 389ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '3' '40' 'fifo'
+[367] PASS OK "N=4 fifo comp=20 deb=0 ref=30 cool=0 req=1" rc=0 89ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '1' '0' 'fifo'
+[368] PASS OK "N=4 fifo comp=20 deb=0 ref=30 cool=0 req=3" rc=0 249ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '3' '0' 'fifo'
+[369] PASS OK "N=4 fifo comp=20 deb=0 ref=30 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '1' '40' 'fifo'
+[370] PASS OK "N=4 fifo comp=20 deb=0 ref=30 cool=40 req=3" rc=0 390ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '3' '40' 'fifo'
+[371] PASS OK "N=4 fifo comp=20 deb=30 ref=0 cool=0 req=1" rc=0 89ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '1' '0' 'fifo'
+[372] PASS OK "N=4 fifo comp=20 deb=30 ref=0 cool=0 req=3" rc=0 150ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '3' '0' 'fifo'
+[373] PASS OK "N=4 fifo comp=20 deb=30 ref=0 cool=40 req=1" rc=0 210ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '1' '40' 'fifo'
+[374] PASS OK "N=4 fifo comp=20 deb=30 ref=0 cool=40 req=3" rc=0 390ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '3' '40' 'fifo'
+[375] PASS OK "N=4 fifo comp=20 deb=30 ref=30 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '1' '0' 'fifo'
+[376] PASS OK "N=4 fifo comp=20 deb=30 ref=30 cool=0 req=3" rc=0 250ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '3' '0' 'fifo'
+[377] PASS OK "N=4 fifo comp=20 deb=30 ref=30 cool=40 req=1" rc=0 207ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '1' '40' 'fifo'
+[378] PASS OK "N=4 fifo comp=20 deb=30 ref=30 cool=40 req=3" rc=0 326ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '3' '40' 'fifo'
+[379] PASS OK "N=4 fifo comp=60 deb=0 ref=0 cool=0 req=1" rc=0 249ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '1' '0' 'fifo'
+[380] PASS OK "N=4 fifo comp=60 deb=0 ref=0 cool=0 req=3" rc=0 730ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '3' '0' 'fifo'
+[381] PASS OK "N=4 fifo comp=60 deb=0 ref=0 cool=40 req=1" rc=0 370ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '1' '40' 'fifo'
+[382] PASS OK "N=4 fifo comp=60 deb=0 ref=0 cool=40 req=3" rc=0 670ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '3' '40' 'fifo'
+[383] PASS OK "N=4 fifo comp=60 deb=0 ref=30 cool=0 req=1" rc=0 249ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '1' '0' 'fifo'
+[384] PASS OK "N=4 fifo comp=60 deb=0 ref=30 cool=0 req=3" rc=0 429ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '3' '0' 'fifo'
+[385] PASS OK "N=4 fifo comp=60 deb=0 ref=30 cool=40 req=1" rc=0 271ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '1' '40' 'fifo'
+[386] PASS OK "N=4 fifo comp=60 deb=0 ref=30 cool=40 req=3" rc=0 670ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '3' '40' 'fifo'
+[387] PASS OK "N=4 fifo comp=60 deb=30 ref=0 cool=0 req=1" rc=0 250ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '1' '0' 'fifo'
+[388] PASS OK "N=4 fifo comp=60 deb=30 ref=0 cool=0 req=3" rc=0 729ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '3' '0' 'fifo'
+[389] PASS OK "N=4 fifo comp=60 deb=30 ref=0 cool=40 req=1" rc=0 370ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '1' '40' 'fifo'
+[390] PASS OK "N=4 fifo comp=60 deb=30 ref=0 cool=40 req=3" rc=0 670ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '3' '40' 'fifo'
+[391] PASS OK "N=4 fifo comp=60 deb=30 ref=30 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '1' '0' 'fifo'
+[392] PASS OK "N=4 fifo comp=60 deb=30 ref=30 cool=0 req=3" rc=0 730ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '3' '0' 'fifo'
+[393] PASS OK "N=4 fifo comp=60 deb=30 ref=30 cool=40 req=1" rc=0 370ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '1' '40' 'fifo'
+[394] PASS OK "N=4 fifo comp=60 deb=30 ref=30 cool=40 req=3" rc=0 1170ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '3' '40' 'fifo'
+[395] PASS OK "N=4 edf comp=20 deb=0 ref=0 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '1' '0' 'edf'
+[396] PASS OK "N=4 edf comp=20 deb=0 ref=0 cool=0 req=3" rc=0 149ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '3' '0' 'edf'
+[397] PASS OK "N=4 edf comp=20 deb=0 ref=0 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '1' '40' 'edf'
+[398] PASS OK "N=4 edf comp=20 deb=0 ref=0 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '4' '4000' '20' '0' '0' '3' '40' 'edf'
+[399] PASS OK "N=4 edf comp=20 deb=0 ref=30 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '1' '0' 'edf'
+[400] PASS OK "N=4 edf comp=20 deb=0 ref=30 cool=0 req=3" rc=0 150ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '3' '0' 'edf'
+[401] PASS OK "N=4 edf comp=20 deb=0 ref=30 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '1' '40' 'edf'
+[402] PASS OK "N=4 edf comp=20 deb=0 ref=30 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '4' '4000' '20' '0' '30' '3' '40' 'edf'
+[403] PASS OK "N=4 edf comp=20 deb=30 ref=0 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '1' '0' 'edf'
+[404] PASS OK "N=4 edf comp=20 deb=30 ref=0 cool=0 req=3" rc=0 150ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '3' '0' 'edf'
+[405] PASS OK "N=4 edf comp=20 deb=30 ref=0 cool=40 req=1" rc=0 90ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '1' '40' 'edf'
+[406] PASS OK "N=4 edf comp=20 deb=30 ref=0 cool=40 req=3" rc=0 390ms
+      cmd:  ./codexion '4' '4000' '20' '30' '0' '3' '40' 'edf'
+[407] PASS OK "N=4 edf comp=20 deb=30 ref=30 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '1' '0' 'edf'
+[408] PASS OK "N=4 edf comp=20 deb=30 ref=30 cool=0 req=3" rc=0 209ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '3' '0' 'edf'
+[409] PASS OK "N=4 edf comp=20 deb=30 ref=30 cool=40 req=1" rc=0 89ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '1' '40' 'edf'
+[410] PASS OK "N=4 edf comp=20 deb=30 ref=30 cool=40 req=3" rc=0 330ms
+      cmd:  ./codexion '4' '4000' '20' '30' '30' '3' '40' 'edf'
+[411] PASS OK "N=4 edf comp=60 deb=0 ref=0 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '1' '0' 'edf'
+[412] PASS OK "N=4 edf comp=60 deb=0 ref=0 cool=0 req=3" rc=0 490ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '3' '0' 'edf'
+[413] PASS OK "N=4 edf comp=60 deb=0 ref=0 cool=40 req=1" rc=0 169ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '1' '40' 'edf'
+[414] PASS OK "N=4 edf comp=60 deb=0 ref=0 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '4' '4000' '60' '0' '0' '3' '40' 'edf'
+[415] PASS OK "N=4 edf comp=60 deb=0 ref=30 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '1' '0' 'edf'
+[416] PASS OK "N=4 edf comp=60 deb=0 ref=30 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '3' '0' 'edf'
+[417] PASS OK "N=4 edf comp=60 deb=0 ref=30 cool=40 req=1" rc=0 169ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '1' '40' 'edf'
+[418] PASS OK "N=4 edf comp=60 deb=0 ref=30 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '4' '4000' '60' '0' '30' '3' '40' 'edf'
+[419] PASS OK "N=4 edf comp=60 deb=30 ref=0 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '1' '0' 'edf'
+[420] PASS OK "N=4 edf comp=60 deb=30 ref=0 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '3' '0' 'edf'
+[421] PASS OK "N=4 edf comp=60 deb=30 ref=0 cool=40 req=1" rc=0 170ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '1' '40' 'edf'
+[422] PASS OK "N=4 edf comp=60 deb=30 ref=0 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '4' '4000' '60' '30' '0' '3' '40' 'edf'
+[423] PASS OK "N=4 edf comp=60 deb=30 ref=30 cool=0 req=1" rc=0 130ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '1' '0' 'edf'
+[424] PASS OK "N=4 edf comp=60 deb=30 ref=30 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '3' '0' 'edf'
+[425] PASS OK "N=4 edf comp=60 deb=30 ref=30 cool=40 req=1" rc=0 170ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '1' '40' 'edf'
+[426] PASS OK "N=4 edf comp=60 deb=30 ref=30 cool=40 req=3" rc=0 569ms
+      cmd:  ./codexion '4' '4000' '60' '30' '30' '3' '40' 'edf'
+[427] PASS OK "N=5 fifo comp=20 deb=0 ref=0 cool=0 req=1" rc=0 109ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '1' '0' 'fifo'
+[428] PASS OK "N=5 fifo comp=20 deb=0 ref=0 cool=0 req=3" rc=0 170ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '3' '0' 'fifo'
+[429] PASS OK "N=5 fifo comp=20 deb=0 ref=0 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '1' '40' 'fifo'
+[430] PASS OK "N=5 fifo comp=20 deb=0 ref=0 cool=40 req=3" rc=0 870ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '3' '40' 'fifo'
+[431] PASS OK "N=5 fifo comp=20 deb=0 ref=30 cool=0 req=1" rc=0 110ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '1' '0' 'fifo'
+[432] PASS OK "N=5 fifo comp=20 deb=0 ref=30 cool=0 req=3" rc=0 190ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '3' '0' 'fifo'
+[433] PASS OK "N=5 fifo comp=20 deb=0 ref=30 cool=40 req=1" rc=0 209ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '1' '40' 'fifo'
+[434] PASS OK "N=5 fifo comp=20 deb=0 ref=30 cool=40 req=3" rc=0 869ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '3' '40' 'fifo'
+[435] PASS OK "N=5 fifo comp=20 deb=30 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '1' '0' 'fifo'
+[436] PASS OK "N=5 fifo comp=20 deb=30 ref=0 cool=0 req=3" rc=0 310ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '3' '0' 'fifo'
+[437] PASS OK "N=5 fifo comp=20 deb=30 ref=0 cool=40 req=1" rc=0 210ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '1' '40' 'fifo'
+[438] PASS OK "N=5 fifo comp=20 deb=30 ref=0 cool=40 req=3" rc=0 450ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '3' '40' 'fifo'
+[439] PASS OK "N=5 fifo comp=20 deb=30 ref=30 cool=0 req=1" rc=0 90ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '1' '0' 'fifo'
+[440] PASS OK "N=5 fifo comp=20 deb=30 ref=30 cool=0 req=3" rc=0 310ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '3' '0' 'fifo'
+[441] PASS OK "N=5 fifo comp=20 deb=30 ref=30 cool=40 req=1" rc=0 207ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '1' '40' 'fifo'
+[442] PASS OK "N=5 fifo comp=20 deb=30 ref=30 cool=40 req=3" rc=0 506ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '3' '40' 'fifo'
+[443] PASS OK "N=5 fifo comp=60 deb=0 ref=0 cool=0 req=1" rc=0 249ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '1' '0' 'fifo'
+[444] PASS OK "N=5 fifo comp=60 deb=0 ref=0 cool=0 req=3" rc=0 549ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '3' '0' 'fifo'
+[445] PASS OK "N=5 fifo comp=60 deb=0 ref=0 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '1' '40' 'fifo'
+[446] PASS OK "N=5 fifo comp=60 deb=0 ref=0 cool=40 req=3" rc=0 1469ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '3' '40' 'fifo'
+[447] PASS OK "N=5 fifo comp=60 deb=0 ref=30 cool=0 req=1" rc=0 310ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '1' '0' 'fifo'
+[448] PASS OK "N=5 fifo comp=60 deb=0 ref=30 cool=0 req=3" rc=0 549ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '3' '0' 'fifo'
+[449] PASS OK "N=5 fifo comp=60 deb=0 ref=30 cool=40 req=1" rc=0 470ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '1' '40' 'fifo'
+[450] PASS OK "N=5 fifo comp=60 deb=0 ref=30 cool=40 req=3" rc=0 1470ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '3' '40' 'fifo'
+[451] PASS OK "N=5 fifo comp=60 deb=30 ref=0 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '1' '0' 'fifo'
+[452] PASS OK "N=5 fifo comp=60 deb=30 ref=0 cool=0 req=3" rc=0 910ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '3' '0' 'fifo'
+[453] PASS OK "N=5 fifo comp=60 deb=30 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '1' '40' 'fifo'
+[454] PASS OK "N=5 fifo comp=60 deb=30 ref=0 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '3' '40' 'fifo'
+[455] PASS OK "N=5 fifo comp=60 deb=30 ref=30 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '1' '0' 'fifo'
+[456] PASS OK "N=5 fifo comp=60 deb=30 ref=30 cool=0 req=3" rc=0 912ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '3' '0' 'fifo'
+[457] PASS OK "N=5 fifo comp=60 deb=30 ref=30 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '1' '40' 'fifo'
+[458] PASS OK "N=5 fifo comp=60 deb=30 ref=30 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '3' '40' 'fifo'
+[459] PASS OK "N=5 edf comp=20 deb=0 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '1' '0' 'edf'
+[460] PASS OK "N=5 edf comp=20 deb=0 ref=0 cool=0 req=3" rc=0 170ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '3' '0' 'edf'
+[461] PASS OK "N=5 edf comp=20 deb=0 ref=0 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '1' '40' 'edf'
+[462] PASS OK "N=5 edf comp=20 deb=0 ref=0 cool=40 req=3" rc=0 449ms
+      cmd:  ./codexion '5' '4000' '20' '0' '0' '3' '40' 'edf'
+[463] PASS OK "N=5 edf comp=20 deb=0 ref=30 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '1' '0' 'edf'
+[464] PASS OK "N=5 edf comp=20 deb=0 ref=30 cool=0 req=3" rc=0 170ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '3' '0' 'edf'
+[465] PASS OK "N=5 edf comp=20 deb=0 ref=30 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '1' '40' 'edf'
+[466] PASS OK "N=5 edf comp=20 deb=0 ref=30 cool=40 req=3" rc=0 450ms
+      cmd:  ./codexion '5' '4000' '20' '0' '30' '3' '40' 'edf'
+[467] PASS OK "N=5 edf comp=20 deb=30 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '1' '0' 'edf'
+[468] PASS OK "N=5 edf comp=20 deb=30 ref=0 cool=0 req=3" rc=0 169ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '3' '0' 'edf'
+[469] PASS OK "N=5 edf comp=20 deb=30 ref=0 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '1' '40' 'edf'
+[470] PASS OK "N=5 edf comp=20 deb=30 ref=0 cool=40 req=3" rc=0 450ms
+      cmd:  ./codexion '5' '4000' '20' '30' '0' '3' '40' 'edf'
+[471] PASS OK "N=5 edf comp=20 deb=30 ref=30 cool=0 req=1" rc=0 69ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '1' '0' 'edf'
+[472] PASS OK "N=5 edf comp=20 deb=30 ref=30 cool=0 req=3" rc=0 230ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '3' '0' 'edf'
+[473] PASS OK "N=5 edf comp=20 deb=30 ref=30 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '1' '40' 'edf'
+[474] PASS OK "N=5 edf comp=20 deb=30 ref=30 cool=40 req=3" rc=0 530ms
+      cmd:  ./codexion '5' '4000' '20' '30' '30' '3' '40' 'edf'
+[475] PASS OK "N=5 edf comp=60 deb=0 ref=0 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '1' '0' 'edf'
+[476] PASS OK "N=5 edf comp=60 deb=0 ref=0 cool=0 req=3" rc=0 490ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '3' '0' 'edf'
+[477] PASS OK "N=5 edf comp=60 deb=0 ref=0 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '1' '40' 'edf'
+[478] PASS OK "N=5 edf comp=60 deb=0 ref=0 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '5' '4000' '60' '0' '0' '3' '40' 'edf'
+[479] PASS OK "N=5 edf comp=60 deb=0 ref=30 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '1' '0' 'edf'
+[480] PASS OK "N=5 edf comp=60 deb=0 ref=30 cool=0 req=3" rc=0 489ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '3' '0' 'edf'
+[481] PASS OK "N=5 edf comp=60 deb=0 ref=30 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '1' '40' 'edf'
+[482] PASS OK "N=5 edf comp=60 deb=0 ref=30 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '5' '4000' '60' '0' '30' '3' '40' 'edf'
+[483] PASS OK "N=5 edf comp=60 deb=30 ref=0 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '1' '0' 'edf'
+[484] PASS OK "N=5 edf comp=60 deb=30 ref=0 cool=0 req=3" rc=0 549ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '3' '0' 'edf'
+[485] PASS OK "N=5 edf comp=60 deb=30 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '1' '40' 'edf'
+[486] PASS OK "N=5 edf comp=60 deb=30 ref=0 cool=40 req=3" rc=0 871ms
+      cmd:  ./codexion '5' '4000' '60' '30' '0' '3' '40' 'edf'
+[487] PASS OK "N=5 edf comp=60 deb=30 ref=30 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '1' '0' 'edf'
+[488] PASS OK "N=5 edf comp=60 deb=30 ref=30 cool=0 req=3" rc=0 488ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '3' '0' 'edf'
+[489] PASS OK "N=5 edf comp=60 deb=30 ref=30 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '1' '40' 'edf'
+[490] PASS OK "N=5 edf comp=60 deb=30 ref=30 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '5' '4000' '60' '30' '30' '3' '40' 'edf'
+[491] PASS OK "N=7 fifo comp=20 deb=0 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '1' '0' 'fifo'
+[492] PASS OK "N=7 fifo comp=20 deb=0 ref=0 cool=0 req=3" rc=0 429ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '3' '0' 'fifo'
+[493] PASS OK "N=7 fifo comp=20 deb=0 ref=0 cool=40 req=1" rc=0 390ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '1' '40' 'fifo'
+[494] PASS OK "N=7 fifo comp=20 deb=0 ref=0 cool=40 req=3" rc=0 1227ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '3' '40' 'fifo'
+[495] PASS OK "N=7 fifo comp=20 deb=0 ref=30 cool=0 req=1" rc=0 108ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '1' '0' 'fifo'
+[496] PASS OK "N=7 fifo comp=20 deb=0 ref=30 cool=0 req=3" rc=0 430ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '3' '0' 'fifo'
+[497] PASS OK "N=7 fifo comp=20 deb=0 ref=30 cool=40 req=1" rc=0 389ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '1' '40' 'fifo'
+[498] PASS OK "N=7 fifo comp=20 deb=0 ref=30 cool=40 req=3" rc=0 689ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '3' '40' 'fifo'
+[499] PASS OK "N=7 fifo comp=20 deb=30 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '1' '0' 'fifo'
+[500] PASS OK "N=7 fifo comp=20 deb=30 ref=0 cool=0 req=3" rc=0 431ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '3' '0' 'fifo'
+[501] PASS OK "N=7 fifo comp=20 deb=30 ref=0 cool=40 req=1" rc=0 210ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '1' '40' 'fifo'
+[502] PASS OK "N=7 fifo comp=20 deb=30 ref=0 cool=40 req=3" rc=0 690ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '3' '40' 'fifo'
+[503] PASS OK "N=7 fifo comp=20 deb=30 ref=30 cool=0 req=1" rc=0 69ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '1' '0' 'fifo'
+[504] PASS OK "N=7 fifo comp=20 deb=30 ref=30 cool=0 req=3" rc=0 430ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '3' '0' 'fifo'
+[505] PASS OK "N=7 fifo comp=20 deb=30 ref=30 cool=40 req=1" rc=0 391ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '1' '40' 'fifo'
+[506] PASS OK "N=7 fifo comp=20 deb=30 ref=30 cool=40 req=3" rc=0 449ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '3' '40' 'fifo'
+[507] PASS OK "N=7 fifo comp=60 deb=0 ref=0 cool=0 req=1" rc=0 430ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '1' '0' 'fifo'
+[508] PASS OK "N=7 fifo comp=60 deb=0 ref=0 cool=0 req=3" rc=0 1270ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '3' '0' 'fifo'
+[509] PASS OK "N=7 fifo comp=60 deb=0 ref=0 cool=40 req=1" rc=0 470ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '1' '40' 'fifo'
+[510] PASS OK "N=7 fifo comp=60 deb=0 ref=0 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '3' '40' 'fifo'
+[511] PASS OK "N=7 fifo comp=60 deb=0 ref=30 cool=0 req=1" rc=0 250ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '1' '0' 'fifo'
+[512] PASS OK "N=7 fifo comp=60 deb=0 ref=30 cool=0 req=3" rc=0 1269ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '3' '0' 'fifo'
+[513] PASS OK "N=7 fifo comp=60 deb=0 ref=30 cool=40 req=1" rc=0 669ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '1' '40' 'fifo'
+[514] PASS OK "N=7 fifo comp=60 deb=0 ref=30 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '3' '40' 'fifo'
+[515] PASS OK "N=7 fifo comp=60 deb=30 ref=0 cool=0 req=1" rc=0 369ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '1' '0' 'fifo'
+[516] PASS OK "N=7 fifo comp=60 deb=30 ref=0 cool=0 req=3" rc=0 670ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '3' '0' 'fifo'
+[517] PASS OK "N=7 fifo comp=60 deb=30 ref=0 cool=40 req=1" rc=0 669ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '1' '40' 'fifo'
+[518] PASS OK "N=7 fifo comp=60 deb=30 ref=0 cool=40 req=3" rc=0 1170ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '3' '40' 'fifo'
+[519] PASS OK "N=7 fifo comp=60 deb=30 ref=30 cool=0 req=1" rc=0 249ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '1' '0' 'fifo'
+[520] PASS OK "N=7 fifo comp=60 deb=30 ref=30 cool=0 req=3" rc=0 1270ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '3' '0' 'fifo'
+[521] PASS OK "N=7 fifo comp=60 deb=30 ref=30 cool=40 req=1" rc=0 468ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '1' '40' 'fifo'
+[522] PASS OK "N=7 fifo comp=60 deb=30 ref=30 cool=40 req=3" rc=0 2070ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '3' '40' 'fifo'
+[523] PASS OK "N=7 edf comp=20 deb=0 ref=0 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '1' '0' 'edf'
+[524] PASS OK "N=7 edf comp=20 deb=0 ref=0 cool=0 req=3" rc=0 170ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '3' '0' 'edf'
+[525] PASS OK "N=7 edf comp=20 deb=0 ref=0 cool=40 req=1" rc=0 150ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '1' '40' 'edf'
+[526] PASS OK "N=7 edf comp=20 deb=0 ref=0 cool=40 req=3" rc=0 390ms
+      cmd:  ./codexion '7' '4000' '20' '0' '0' '3' '40' 'edf'
+[527] PASS OK "N=7 edf comp=20 deb=0 ref=30 cool=0 req=1" rc=0 69ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '1' '0' 'edf'
+[528] PASS OK "N=7 edf comp=20 deb=0 ref=30 cool=0 req=3" rc=0 170ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '3' '0' 'edf'
+[529] PASS OK "N=7 edf comp=20 deb=0 ref=30 cool=40 req=1" rc=0 148ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '1' '40' 'edf'
+[530] PASS OK "N=7 edf comp=20 deb=0 ref=30 cool=40 req=3" rc=0 445ms
+      cmd:  ./codexion '7' '4000' '20' '0' '30' '3' '40' 'edf'
+[531] PASS OK "N=7 edf comp=20 deb=30 ref=0 cool=0 req=1" rc=0 69ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '1' '0' 'edf'
+[532] PASS OK "N=7 edf comp=20 deb=30 ref=0 cool=0 req=3" rc=0 168ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '3' '0' 'edf'
+[533] PASS OK "N=7 edf comp=20 deb=30 ref=0 cool=40 req=1" rc=0 146ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '1' '40' 'edf'
+[534] PASS OK "N=7 edf comp=20 deb=30 ref=0 cool=40 req=3" rc=0 449ms
+      cmd:  ./codexion '7' '4000' '20' '30' '0' '3' '40' 'edf'
+[535] PASS OK "N=7 edf comp=20 deb=30 ref=30 cool=0 req=1" rc=0 69ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '1' '0' 'edf'
+[536] PASS OK "N=7 edf comp=20 deb=30 ref=30 cool=0 req=3" rc=0 229ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '3' '0' 'edf'
+[537] PASS OK "N=7 edf comp=20 deb=30 ref=30 cool=40 req=1" rc=0 148ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '1' '40' 'edf'
+[538] PASS OK "N=7 edf comp=20 deb=30 ref=30 cool=40 req=3" rc=0 445ms
+      cmd:  ./codexion '7' '4000' '20' '30' '30' '3' '40' 'edf'
+[539] PASS OK "N=7 edf comp=60 deb=0 ref=0 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '1' '0' 'edf'
+[540] PASS OK "N=7 edf comp=60 deb=0 ref=0 cool=0 req=3" rc=0 490ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '3' '0' 'edf'
+[541] PASS OK "N=7 edf comp=60 deb=0 ref=0 cool=40 req=1" rc=0 269ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '1' '40' 'edf'
+[542] PASS OK "N=7 edf comp=60 deb=0 ref=0 cool=40 req=3" rc=0 867ms
+      cmd:  ./codexion '7' '4000' '60' '0' '0' '3' '40' 'edf'
+[543] PASS OK "N=7 edf comp=60 deb=0 ref=30 cool=0 req=1" rc=0 189ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '1' '0' 'edf'
+[544] PASS OK "N=7 edf comp=60 deb=0 ref=30 cool=0 req=3" rc=0 520ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '3' '0' 'edf'
+[545] PASS OK "N=7 edf comp=60 deb=0 ref=30 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '1' '40' 'edf'
+[546] PASS OK "N=7 edf comp=60 deb=0 ref=30 cool=40 req=3" rc=0 670ms
+      cmd:  ./codexion '7' '4000' '60' '0' '30' '3' '40' 'edf'
+[547] PASS OK "N=7 edf comp=60 deb=30 ref=0 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '1' '0' 'edf'
+[548] PASS OK "N=7 edf comp=60 deb=30 ref=0 cool=0 req=3" rc=0 490ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '3' '0' 'edf'
+[549] PASS OK "N=7 edf comp=60 deb=30 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '1' '40' 'edf'
+[550] PASS OK "N=7 edf comp=60 deb=30 ref=0 cool=40 req=3" rc=0 669ms
+      cmd:  ./codexion '7' '4000' '60' '30' '0' '3' '40' 'edf'
+[551] PASS OK "N=7 edf comp=60 deb=30 ref=30 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '1' '0' 'edf'
+[552] PASS OK "N=7 edf comp=60 deb=30 ref=30 cool=0 req=3" rc=0 430ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '3' '0' 'edf'
+[553] PASS OK "N=7 edf comp=60 deb=30 ref=30 cool=40 req=1" rc=0 268ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '1' '40' 'edf'
+[554] PASS OK "N=7 edf comp=60 deb=30 ref=30 cool=40 req=3" rc=0 670ms
+      cmd:  ./codexion '7' '4000' '60' '30' '30' '3' '40' 'edf'
+[555] PASS OK "N=10 fifo comp=20 deb=0 ref=0 cool=0 req=1" rc=0 207ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '1' '0' 'fifo'
+[556] PASS OK "N=10 fifo comp=20 deb=0 ref=0 cool=0 req=3" rc=0 205ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '3' '0' 'fifo'
+[557] PASS OK "N=10 fifo comp=20 deb=0 ref=0 cool=40 req=1" rc=0 570ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '1' '40' 'fifo'
+[558] PASS OK "N=10 fifo comp=20 deb=0 ref=0 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '3' '40' 'fifo'
+[559] PASS OK "N=10 fifo comp=20 deb=0 ref=30 cool=0 req=1" rc=0 110ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '1' '0' 'fifo'
+[560] PASS OK "N=10 fifo comp=20 deb=0 ref=30 cool=0 req=3" rc=0 607ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '3' '0' 'fifo'
+[561] PASS OK "N=10 fifo comp=20 deb=0 ref=30 cool=40 req=1" rc=0 264ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '1' '40' 'fifo'
+[562] PASS OK "N=10 fifo comp=20 deb=0 ref=30 cool=40 req=3" rc=0 564ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '3' '40' 'fifo'
+[563] PASS OK "N=10 fifo comp=20 deb=30 ref=0 cool=0 req=1" rc=0 203ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '1' '0' 'fifo'
+[564] PASS OK "N=10 fifo comp=20 deb=30 ref=0 cool=0 req=3" rc=0 383ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '3' '0' 'fifo'
+[565] PASS OK "N=10 fifo comp=20 deb=30 ref=0 cool=40 req=1" rc=0 506ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '1' '40' 'fifo'
+[566] PASS OK "N=10 fifo comp=20 deb=30 ref=0 cool=40 req=3" rc=0 929ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '3' '40' 'fifo'
+[567] PASS OK "N=10 fifo comp=20 deb=30 ref=30 cool=0 req=1" rc=0 70ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '1' '0' 'fifo'
+[568] PASS OK "N=10 fifo comp=20 deb=30 ref=30 cool=0 req=3" rc=0 609ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '3' '0' 'fifo'
+[569] PASS OK "N=10 fifo comp=20 deb=30 ref=30 cool=40 req=1" rc=0 330ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '1' '40' 'fifo'
+[570] PASS OK "N=10 fifo comp=20 deb=30 ref=30 cool=40 req=3" rc=0 989ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '3' '40' 'fifo'
+[571] PASS OK "N=10 fifo comp=60 deb=0 ref=0 cool=0 req=1" rc=0 310ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '1' '0' 'fifo'
+[572] PASS OK "N=10 fifo comp=60 deb=0 ref=0 cool=0 req=3" rc=0 969ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '3' '0' 'fifo'
+[573] PASS OK "N=10 fifo comp=60 deb=0 ref=0 cool=40 req=1" rc=0 369ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '1' '40' 'fifo'
+[574] PASS OK "N=10 fifo comp=60 deb=0 ref=0 cool=40 req=3" rc=0 769ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '3' '40' 'fifo'
+[575] PASS OK "N=10 fifo comp=60 deb=0 ref=30 cool=0 req=1" rc=0 309ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '1' '0' 'fifo'
+[576] PASS OK "N=10 fifo comp=60 deb=0 ref=30 cool=0 req=3" rc=0 490ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '3' '0' 'fifo'
+[577] PASS OK "N=10 fifo comp=60 deb=0 ref=30 cool=40 req=1" rc=0 670ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '1' '40' 'fifo'
+[578] PASS OK "N=10 fifo comp=60 deb=0 ref=30 cool=40 req=3" rc=0 869ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '3' '40' 'fifo'
+[579] PASS OK "N=10 fifo comp=60 deb=30 ref=0 cool=0 req=1" rc=0 607ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '1' '0' 'fifo'
+[580] PASS OK "N=10 fifo comp=60 deb=30 ref=0 cool=0 req=3" rc=0 967ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '3' '0' 'fifo'
+[581] PASS OK "N=10 fifo comp=60 deb=30 ref=0 cool=40 req=1" rc=0 969ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '1' '40' 'fifo'
+[582] PASS OK "N=10 fifo comp=60 deb=30 ref=0 cool=40 req=3" rc=0 2970ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '3' '40' 'fifo'
+[583] PASS OK "N=10 fifo comp=60 deb=30 ref=30 cool=0 req=1" rc=0 610ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '1' '0' 'fifo'
+[584] PASS OK "N=10 fifo comp=60 deb=30 ref=30 cool=0 req=3" rc=0 1807ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '3' '0' 'fifo'
+[585] PASS OK "N=10 fifo comp=60 deb=30 ref=30 cool=40 req=1" rc=0 666ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '1' '40' 'fifo'
+[586] PASS OK "N=10 fifo comp=60 deb=30 ref=30 cool=40 req=3" rc=0 2969ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '3' '40' 'fifo'
+[587] PASS OK "N=10 edf comp=20 deb=0 ref=0 cool=0 req=1" rc=0 47ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '1' '0' 'edf'
+[588] PASS OK "N=10 edf comp=20 deb=0 ref=0 cool=0 req=3" rc=0 163ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '3' '0' 'edf'
+[589] PASS OK "N=10 edf comp=20 deb=0 ref=0 cool=40 req=1" rc=0 88ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '1' '40' 'edf'
+[590] PASS OK "N=10 edf comp=20 deb=0 ref=0 cool=40 req=3" rc=0 450ms
+      cmd:  ./codexion '10' '4000' '20' '0' '0' '3' '40' 'edf'
+[591] PASS OK "N=10 edf comp=20 deb=0 ref=30 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '1' '0' 'edf'
+[592] PASS OK "N=10 edf comp=20 deb=0 ref=30 cool=0 req=3" rc=0 148ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '3' '0' 'edf'
+[593] PASS OK "N=10 edf comp=20 deb=0 ref=30 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '1' '40' 'edf'
+[594] PASS OK "N=10 edf comp=20 deb=0 ref=30 cool=40 req=3" rc=0 450ms
+      cmd:  ./codexion '10' '4000' '20' '0' '30' '3' '40' 'edf'
+[595] PASS OK "N=10 edf comp=20 deb=30 ref=0 cool=0 req=1" rc=0 50ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '1' '0' 'edf'
+[596] PASS OK "N=10 edf comp=20 deb=30 ref=0 cool=0 req=3" rc=0 149ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '3' '0' 'edf'
+[597] PASS OK "N=10 edf comp=20 deb=30 ref=0 cool=40 req=1" rc=0 86ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '1' '40' 'edf'
+[598] PASS OK "N=10 edf comp=20 deb=30 ref=0 cool=40 req=3" rc=0 389ms
+      cmd:  ./codexion '10' '4000' '20' '30' '0' '3' '40' 'edf'
+[599] PASS OK "N=10 edf comp=20 deb=30 ref=30 cool=0 req=1" rc=0 49ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '1' '0' 'edf'
+[600] PASS OK "N=10 edf comp=20 deb=30 ref=30 cool=0 req=3" rc=0 228ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '3' '0' 'edf'
+[601] PASS OK "N=10 edf comp=20 deb=30 ref=30 cool=40 req=1" rc=0 149ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '1' '40' 'edf'
+[602] PASS OK "N=10 edf comp=20 deb=30 ref=30 cool=40 req=3" rc=0 327ms
+      cmd:  ./codexion '10' '4000' '20' '30' '30' '3' '40' 'edf'
+[603] PASS OK "N=10 edf comp=60 deb=0 ref=0 cool=0 req=1" rc=0 124ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '1' '0' 'edf'
+[604] PASS OK "N=10 edf comp=60 deb=0 ref=0 cool=0 req=3" rc=0 427ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '3' '0' 'edf'
+[605] PASS OK "N=10 edf comp=60 deb=0 ref=0 cool=40 req=1" rc=0 270ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '1' '40' 'edf'
+[606] PASS OK "N=10 edf comp=60 deb=0 ref=0 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '10' '4000' '60' '0' '0' '3' '40' 'edf'
+[607] PASS OK "N=10 edf comp=60 deb=0 ref=30 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '1' '0' 'edf'
+[608] PASS OK "N=10 edf comp=60 deb=0 ref=30 cool=0 req=3" rc=0 368ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '3' '0' 'edf'
+[609] PASS OK "N=10 edf comp=60 deb=0 ref=30 cool=40 req=1" rc=0 163ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '1' '40' 'edf'
+[610] PASS OK "N=10 edf comp=60 deb=0 ref=30 cool=40 req=3" rc=0 865ms
+      cmd:  ./codexion '10' '4000' '60' '0' '30' '3' '40' 'edf'
+[611] PASS OK "N=10 edf comp=60 deb=30 ref=0 cool=0 req=1" rc=0 127ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '1' '0' 'edf'
+[612] PASS OK "N=10 edf comp=60 deb=30 ref=0 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '3' '0' 'edf'
+[613] PASS OK "N=10 edf comp=60 deb=30 ref=0 cool=40 req=1" rc=0 169ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '1' '40' 'edf'
+[614] PASS OK "N=10 edf comp=60 deb=30 ref=0 cool=40 req=3" rc=0 770ms
+      cmd:  ./codexion '10' '4000' '60' '30' '0' '3' '40' 'edf'
+[615] PASS OK "N=10 edf comp=60 deb=30 ref=30 cool=0 req=1" rc=0 190ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '1' '0' 'edf'
+[616] PASS OK "N=10 edf comp=60 deb=30 ref=30 cool=0 req=3" rc=0 370ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '3' '0' 'edf'
+[617] PASS OK "N=10 edf comp=60 deb=30 ref=30 cool=40 req=1" rc=0 168ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '1' '40' 'edf'
+[618] PASS OK "N=10 edf comp=60 deb=30 ref=30 cool=40 req=3" rc=0 570ms
+      cmd:  ./codexion '10' '4000' '60' '30' '30' '3' '40' 'edf'
+
+=============== 6. Burnout GARANTI (le programme doit afficher 'burned out' a l'heure) ===============
+[619] PASS BURN "fifo burnout=1ms" rc=0 9ms
+      cmd:  ./codexion '2' '1' '100' '100' '100' '3' '0' 'fifo'
+[620] PASS BURN "fifo burnout < compile (3 coders, 1 compile)" rc=0 108ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'fifo'
+[621] PASS BURN "fifo burnout < compile (5 coders)" rc=0 59ms
+      cmd:  ./codexion '5' '50' '100' '100' '100' '1' '0' 'fifo'
+[622] PASS BURN "fifo burnout < cycle (10 coders)" rc=0 110ms
+      cmd:  ./codexion '10' '100' '50' '50' '50' '3' '0' 'fifo'
+[623] PASS BURN "fifo burnout < cycle (3 coders)" rc=0 106ms
+      cmd:  ./codexion '3' '100' '50' '50' '50' '2' '0' 'fifo'
+[624] PASS BURN "fifo burnout < cycle (2 coders)" rc=0 109ms
+      cmd:  ./codexion '2' '100' '100' '100' '100' '2' '0' 'fifo'
+[625] PASS BURN "fifo 2 coders serialises" rc=0 310ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'fifo'
+[626] PASS BURN "fifo cooldown trop grand" rc=0 509ms
+      cmd:  ./codexion '2' '500' '100' '100' '100' '5' '600' 'fifo'
+[627] PASS BURN "fifo 4 coders burnout 150" rc=0 159ms
+      cmd:  ./codexion '4' '150' '100' '200' '200' '3' '0' 'fifo'
+[628] PASS BURN "fifo 5 coders burnout 100" rc=0 108ms
+      cmd:  ./codexion '5' '100' '200' '200' '200' '3' '0' 'fifo'
+[629] PASS BURN "fifo 7 coders burnout 199" rc=0 208ms
+      cmd:  ./codexion '7' '199' '200' '100' '100' '2' '0' 'fifo'
+[630] PASS BURN "fifo 50 coders burnout 30" rc=0 35ms
+      cmd:  ./codexion '50' '30' '100' '50' '50' '2' '0' 'fifo'
+[631] PASS BURN "edf burnout=1ms" rc=0 9ms
+      cmd:  ./codexion '2' '1' '100' '100' '100' '3' '0' 'edf'
+[632] PASS BURN "edf burnout < compile (3 coders, 1 compile)" rc=0 109ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'edf'
+[633] PASS BURN "edf burnout < compile (5 coders)" rc=0 60ms
+      cmd:  ./codexion '5' '50' '100' '100' '100' '1' '0' 'edf'
+[634] PASS BURN "edf burnout < cycle (10 coders)" rc=0 111ms
+      cmd:  ./codexion '10' '100' '50' '50' '50' '3' '0' 'edf'
+[635] PASS BURN "edf burnout < cycle (3 coders)" rc=0 109ms
+      cmd:  ./codexion '3' '100' '50' '50' '50' '2' '0' 'edf'
+[636] PASS BURN "edf burnout < cycle (2 coders)" rc=0 110ms
+      cmd:  ./codexion '2' '100' '100' '100' '100' '2' '0' 'edf'
+[637] PASS BURN "edf 2 coders serialises" rc=0 307ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'edf'
+[638] PASS BURN "edf cooldown trop grand" rc=0 506ms
+      cmd:  ./codexion '2' '500' '100' '100' '100' '5' '600' 'edf'
+[639] PASS BURN "edf 4 coders burnout 150" rc=0 159ms
+      cmd:  ./codexion '4' '150' '100' '200' '200' '3' '0' 'edf'
+[640] PASS BURN "edf 5 coders burnout 100" rc=0 109ms
+      cmd:  ./codexion '5' '100' '200' '200' '200' '3' '0' 'edf'
+[641] PASS BURN "edf 7 coders burnout 199" rc=0 209ms
+      cmd:  ./codexion '7' '199' '200' '100' '100' '2' '0' 'edf'
+[642] PASS BURN "edf 50 coders burnout 30" rc=0 40ms
+      cmd:  ./codexion '50' '30' '100' '50' '50' '2' '0' 'edf'
+
+=============== 7. Cas limites ambigus (doit terminer proprement : succes OU burnout valide) ===============
+[643] PASS ANY "fifo 4 600 200x3 req5 (#1)" rc=0 608ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'fifo'
+[644] PASS ANY "fifo 4 800 200x3 req5 (#1)" rc=0 3009ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'fifo'
+[645] PASS ANY "fifo 5 800 200x3 req7 (#1)" rc=0 4210ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'fifo'
+[646] PASS ANY "fifo 5 600 200x3 req4 (#1)" rc=0 610ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'fifo'
+[647] PASS ANY "fifo 2 410 200x3 req5 (#1)" rc=0 419ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'fifo'
+[648] PASS ANY "fifo 3 400 100x3 req5 (#1)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'fifo'
+[649] PASS ANY "fifo 3 650 200x3 cool100 (#1)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'fifo'
+[650] PASS ANY "fifo 4 800 200x3 cool100 (#1)" rc=0 809ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'fifo'
+[651] PASS ANY "fifo 10 400 100x3 req3 (#1)" rc=0 906ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'fifo'
+[652] PASS ANY "fifo 6 1 1 1 1 3 0 (#1)" rc=0 10ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'fifo'
+[653] PASS ANY "edf 4 600 200x3 req5 (#1)" rc=0 610ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'edf'
+[654] PASS ANY "edf 4 800 200x3 req5 (#1)" rc=0 2810ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'edf'
+[655] PASS ANY "edf 5 800 200x3 req7 (#1)" rc=0 4208ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'edf'
+[656] PASS ANY "edf 5 600 200x3 req4 (#1)" rc=0 610ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'edf'
+[657] PASS ANY "edf 2 410 200x3 req5 (#1)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'edf'
+[658] PASS ANY "edf 3 400 100x3 req5 (#1)" rc=0 1511ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'edf'
+[659] PASS ANY "edf 3 650 200x3 cool100 (#1)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'edf'
+[660] PASS ANY "edf 4 800 200x3 cool100 (#1)" rc=0 2910ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'edf'
+[661] PASS ANY "edf 10 400 100x3 req3 (#1)" rc=0 909ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'edf'
+[662] PASS ANY "edf 6 1 1 1 1 3 0 (#1)" rc=0 10ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'edf'
+[663] PASS ANY "fifo 4 600 200x3 req5 (#2)" rc=0 1210ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'fifo'
+[664] PASS ANY "fifo 4 800 200x3 req5 (#2)" rc=0 1009ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'fifo'
+[665] PASS ANY "fifo 5 800 200x3 req7 (#2)" rc=0 4408ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'fifo'
+[666] PASS ANY "fifo 5 600 200x3 req4 (#2)" rc=0 605ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'fifo'
+[667] PASS ANY "fifo 2 410 200x3 req5 (#2)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'fifo'
+[668] PASS ANY "fifo 3 400 100x3 req5 (#2)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'fifo'
+[669] PASS ANY "fifo 3 650 200x3 cool100 (#2)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'fifo'
+[670] PASS ANY "fifo 4 800 200x3 cool100 (#2)" rc=0 810ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'fifo'
+[671] PASS ANY "fifo 10 400 100x3 req3 (#2)" rc=0 410ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'fifo'
+[672] PASS ANY "fifo 6 1 1 1 1 3 0 (#2)" rc=0 9ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'fifo'
+[673] PASS ANY "edf 4 600 200x3 req5 (#2)" rc=0 610ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'edf'
+[674] PASS ANY "edf 4 800 200x3 req5 (#2)" rc=0 2810ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'edf'
+[675] PASS ANY "edf 5 800 200x3 req7 (#2)" rc=0 4209ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'edf'
+[676] PASS ANY "edf 5 600 200x3 req4 (#2)" rc=0 605ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'edf'
+[677] PASS ANY "edf 2 410 200x3 req5 (#2)" rc=0 419ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'edf'
+[678] PASS ANY "edf 3 400 100x3 req5 (#2)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'edf'
+[679] PASS ANY "edf 3 650 200x3 cool100 (#2)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'edf'
+[680] PASS ANY "edf 4 800 200x3 cool100 (#2)" rc=0 2910ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'edf'
+[681] PASS ANY "edf 10 400 100x3 req3 (#2)" rc=0 810ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'edf'
+[682] PASS ANY "edf 6 1 1 1 1 3 0 (#2)" rc=0 9ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'edf'
+[683] PASS ANY "fifo 4 600 200x3 req5 (#3)" rc=0 609ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'fifo'
+[684] PASS ANY "fifo 4 800 200x3 req5 (#3)" rc=0 1409ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'fifo'
+[685] PASS ANY "fifo 5 800 200x3 req7 (#3)" rc=0 809ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'fifo'
+[686] PASS ANY "fifo 5 600 200x3 req4 (#3)" rc=0 607ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'fifo'
+[687] PASS ANY "fifo 2 410 200x3 req5 (#3)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'fifo'
+[688] PASS ANY "fifo 3 400 100x3 req5 (#3)" rc=0 1511ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'fifo'
+[689] PASS ANY "fifo 3 650 200x3 cool100 (#3)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'fifo'
+[690] PASS ANY "fifo 4 800 200x3 cool100 (#3)" rc=0 3210ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'fifo'
+[691] PASS ANY "fifo 10 400 100x3 req3 (#3)" rc=0 409ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'fifo'
+[692] PASS ANY "fifo 6 1 1 1 1 3 0 (#3)" rc=0 10ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'fifo'
+[693] PASS ANY "edf 4 600 200x3 req5 (#3)" rc=0 809ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'edf'
+[694] PASS ANY "edf 4 800 200x3 req5 (#3)" rc=0 2811ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'edf'
+[695] PASS ANY "edf 5 800 200x3 req7 (#3)" rc=0 4209ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'edf'
+[696] PASS ANY "edf 5 600 200x3 req4 (#3)" rc=0 609ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'edf'
+[697] PASS ANY "edf 2 410 200x3 req5 (#3)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'edf'
+[698] PASS ANY "edf 3 400 100x3 req5 (#3)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'edf'
+[699] PASS ANY "edf 3 650 200x3 cool100 (#3)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'edf'
+[700] PASS ANY "edf 4 800 200x3 cool100 (#3)" rc=0 2910ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'edf'
+[701] PASS ANY "edf 10 400 100x3 req3 (#3)" rc=0 908ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'edf'
+[702] PASS ANY "edf 6 1 1 1 1 3 0 (#3)" rc=0 4ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'edf'
+[703] PASS ANY "fifo 4 600 200x3 req5 (#4)" rc=0 604ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'fifo'
+[704] PASS ANY "fifo 4 800 200x3 req5 (#4)" rc=0 2009ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'fifo'
+[705] PASS ANY "fifo 5 800 200x3 req7 (#4)" rc=0 4409ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'fifo'
+[706] PASS ANY "fifo 5 600 200x3 req4 (#4)" rc=0 609ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'fifo'
+[707] PASS ANY "fifo 2 410 200x3 req5 (#4)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'fifo'
+[708] PASS ANY "fifo 3 400 100x3 req5 (#4)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'fifo'
+[709] PASS ANY "fifo 3 650 200x3 cool100 (#4)" rc=0 659ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'fifo'
+[710] PASS ANY "fifo 4 800 200x3 cool100 (#4)" rc=0 3209ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'fifo'
+[711] PASS ANY "fifo 10 400 100x3 req3 (#4)" rc=0 409ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'fifo'
+[712] PASS ANY "fifo 6 1 1 1 1 3 0 (#4)" rc=0 8ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'fifo'
+[713] PASS ANY "edf 4 600 200x3 req5 (#4)" rc=0 809ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'edf'
+[714] PASS ANY "edf 4 800 200x3 req5 (#4)" rc=0 2809ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'edf'
+[715] PASS ANY "edf 5 800 200x3 req7 (#4)" rc=0 4210ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'edf'
+[716] PASS ANY "edf 5 600 200x3 req4 (#4)" rc=0 1809ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'edf'
+[717] PASS ANY "edf 2 410 200x3 req5 (#4)" rc=0 419ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'edf'
+[718] PASS ANY "edf 3 400 100x3 req5 (#4)" rc=0 1509ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'edf'
+[719] PASS ANY "edf 3 650 200x3 cool100 (#4)" rc=0 659ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'edf'
+[720] PASS ANY "edf 4 800 200x3 cool100 (#4)" rc=0 2910ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'edf'
+[721] PASS ANY "edf 10 400 100x3 req3 (#4)" rc=0 906ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'edf'
+[722] PASS ANY "edf 6 1 1 1 1 3 0 (#4)" rc=0 6ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'edf'
+[723] PASS ANY "fifo 4 600 200x3 req5 (#5)" rc=0 1008ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'fifo'
+[724] PASS ANY "fifo 4 800 200x3 req5 (#5)" rc=0 1810ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'fifo'
+[725] PASS ANY "fifo 5 800 200x3 req7 (#5)" rc=0 4211ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'fifo'
+[726] PASS ANY "fifo 5 600 200x3 req4 (#5)" rc=0 611ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'fifo'
+[727] PASS ANY "fifo 2 410 200x3 req5 (#5)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'fifo'
+[728] PASS ANY "fifo 3 400 100x3 req5 (#5)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'fifo'
+[729] PASS ANY "fifo 3 650 200x3 cool100 (#5)" rc=0 658ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'fifo'
+[730] PASS ANY "fifo 4 800 200x3 cool100 (#5)" rc=0 806ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'fifo'
+[731] PASS ANY "fifo 10 400 100x3 req3 (#5)" rc=0 1110ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'fifo'
+[732] PASS ANY "fifo 6 1 1 1 1 3 0 (#5)" rc=0 11ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'fifo'
+[733] PASS ANY "edf 4 600 200x3 req5 (#5)" rc=0 809ms
+      cmd:  ./codexion '4' '600' '200' '200' '200' '5' '0' 'edf'
+[734] PASS ANY "edf 4 800 200x3 req5 (#5)" rc=0 2810ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '0' 'edf'
+[735] PASS ANY "edf 5 800 200x3 req7 (#5)" rc=0 4210ms
+      cmd:  ./codexion '5' '800' '200' '200' '200' '7' '0' 'edf'
+[736] PASS ANY "edf 5 600 200x3 req4 (#5)" rc=0 1006ms
+      cmd:  ./codexion '5' '600' '200' '200' '200' '4' '0' 'edf'
+[737] PASS ANY "edf 2 410 200x3 req5 (#5)" rc=0 420ms
+      cmd:  ./codexion '2' '410' '200' '200' '200' '5' '0' 'edf'
+[738] PASS ANY "edf 3 400 100x3 req5 (#5)" rc=0 1510ms
+      cmd:  ./codexion '3' '400' '100' '100' '100' '5' '0' 'edf'
+[739] PASS ANY "edf 3 650 200x3 cool100 (#5)" rc=0 660ms
+      cmd:  ./codexion '3' '650' '200' '200' '200' '5' '100' 'edf'
+[740] PASS ANY "edf 4 800 200x3 cool100 (#5)" rc=0 2911ms
+      cmd:  ./codexion '4' '800' '200' '200' '200' '5' '100' 'edf'
+[741] PASS ANY "edf 10 400 100x3 req3 (#5)" rc=0 810ms
+      cmd:  ./codexion '10' '400' '100' '100' '100' '3' '0' 'edf'
+[742] PASS ANY "edf 6 1 1 1 1 3 0 (#5)" rc=0 9ms
+      cmd:  ./codexion '6' '1' '1' '1' '1' '3' '0' 'edf'
+
+=============== 8. Montee en charge ===============
+[743] PASS OK "50 coders fifo" rc=0 191ms
+      cmd:  ./codexion '50' '30000' '10' '10' '10' '2' '0' 'fifo'
+[744] PASS OK "50 coders edf" rc=0 71ms
+      cmd:  ./codexion '50' '30000' '10' '10' '10' '2' '0' 'edf'
+[745] PASS OK "100 coders fifo" rc=0 524ms
+      cmd:  ./codexion '100' '30000' '10' '10' '10' '2' '0' 'fifo'
+[746] PASS OK "100 coders edf" rc=0 55ms
+      cmd:  ./codexion '100' '30000' '10' '10' '10' '2' '0' 'edf'
+[747] PASS OK "200 coders fifo" rc=0 1979ms
+      cmd:  ./codexion '200' '30000' '10' '10' '10' '2' '0' 'fifo'
+[748] PASS OK "200 coders edf" rc=0 66ms
+      cmd:  ./codexion '200' '30000' '10' '10' '10' '2' '0' 'edf'
+[749] PASS OK "100 coders cooldown" rc=0 886ms
+      cmd:  ./codexion '100' '30000' '10' '10' '10' '2' '5' 'fifo'
+[750] PASS OK "101 coders (impair)" rc=0 70ms
+      cmd:  ./codexion '101' '30000' '10' '10' '10' '2' '0' 'edf'
+
+=============== 9. Repetitions anti data-race / deadlock (x5) ===============
+[751] PASS OK "2 coders fifo #1" rc=0 336ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'fifo'
+[752] PASS OK "3 coders fifo #1" rc=0 370ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'fifo'
+[753] PASS OK "5 coders fifo #1" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'fifo'
+[754] PASS OK "8 coders fifo #1" rc=0 270ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'fifo'
+[755] PASS BURN "burnout 3 coders fifo #1" rc=0 108ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'fifo'
+[756] PASS BURN "burnout 2 coders fifo #1" rc=0 308ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'fifo'
+[757] PASS OK "2 coders edf #1" rc=0 340ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'edf'
+[758] PASS OK "3 coders edf #1" rc=0 370ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'edf'
+[759] PASS OK "5 coders edf #1" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'edf'
+[760] PASS OK "8 coders edf #1" rc=0 180ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'edf'
+[761] PASS BURN "burnout 3 coders edf #1" rc=0 108ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'edf'
+[762] PASS BURN "burnout 2 coders edf #1" rc=0 309ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'edf'
+[763] PASS OK "2 coders fifo #2" rc=0 340ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'fifo'
+[764] PASS OK "3 coders fifo #2" rc=0 369ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'fifo'
+[765] PASS OK "5 coders fifo #2" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'fifo'
+[766] PASS OK "8 coders fifo #2" rc=0 189ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'fifo'
+[767] PASS BURN "burnout 3 coders fifo #2" rc=0 109ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'fifo'
+[768] PASS BURN "burnout 2 coders fifo #2" rc=0 309ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'fifo'
+[769] PASS OK "2 coders edf #2" rc=0 339ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'edf'
+[770] PASS OK "3 coders edf #2" rc=0 369ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'edf'
+[771] PASS OK "5 coders edf #2" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'edf'
+[772] PASS OK "8 coders edf #2" rc=0 180ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'edf'
+[773] PASS BURN "burnout 3 coders edf #2" rc=0 108ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'edf'
+[774] PASS BURN "burnout 2 coders edf #2" rc=0 309ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'edf'
+[775] PASS OK "2 coders fifo #3" rc=0 340ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'fifo'
+[776] PASS OK "3 coders fifo #3" rc=0 370ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'fifo'
+[777] PASS OK "5 coders fifo #3" rc=0 705ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'fifo'
+[778] PASS OK "8 coders fifo #3" rc=0 190ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'fifo'
+[779] PASS BURN "burnout 3 coders fifo #3" rc=0 109ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'fifo'
+[780] PASS BURN "burnout 2 coders fifo #3" rc=0 310ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'fifo'
+[781] PASS OK "2 coders edf #3" rc=0 340ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'edf'
+[782] PASS OK "3 coders edf #3" rc=0 370ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'edf'
+[783] PASS OK "5 coders edf #3" rc=0 379ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'edf'
+[784] PASS OK "8 coders edf #3" rc=0 190ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'edf'
+[785] PASS BURN "burnout 3 coders edf #3" rc=0 108ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'edf'
+[786] PASS BURN "burnout 2 coders edf #3" rc=0 309ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'edf'
+[787] PASS OK "2 coders fifo #4" rc=0 339ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'fifo'
+[788] PASS OK "3 coders fifo #4" rc=0 369ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'fifo'
+[789] PASS OK "5 coders fifo #4" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'fifo'
+[790] PASS OK "8 coders fifo #4" rc=0 270ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'fifo'
+[791] PASS BURN "burnout 3 coders fifo #4" rc=0 109ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'fifo'
+[792] PASS BURN "burnout 2 coders fifo #4" rc=0 309ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'fifo'
+[793] PASS OK "2 coders edf #4" rc=0 340ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'edf'
+[794] PASS OK "3 coders edf #4" rc=0 370ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'edf'
+[795] PASS OK "5 coders edf #4" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'edf'
+[796] PASS OK "8 coders edf #4" rc=0 180ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'edf'
+[797] PASS BURN "burnout 3 coders edf #4" rc=0 110ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'edf'
+[798] PASS BURN "burnout 2 coders edf #4" rc=0 310ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'edf'
+[799] PASS OK "2 coders fifo #5" rc=0 339ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'fifo'
+[800] PASS OK "3 coders fifo #5" rc=0 370ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'fifo'
+[801] PASS OK "5 coders fifo #5" rc=0 415ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'fifo'
+[802] PASS OK "8 coders fifo #5" rc=0 250ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'fifo'
+[803] PASS BURN "burnout 3 coders fifo #5" rc=0 110ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'fifo'
+[804] PASS BURN "burnout 2 coders fifo #5" rc=0 307ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'fifo'
+[805] PASS OK "2 coders edf #5" rc=0 338ms
+      cmd:  ./codexion '2' '4000' '30' '30' '30' '4' '0' 'edf'
+[806] PASS OK "3 coders edf #5" rc=0 369ms
+      cmd:  ./codexion '3' '4000' '30' '30' '30' '4' '0' 'edf'
+[807] PASS OK "5 coders edf #5" rc=0 380ms
+      cmd:  ./codexion '5' '4000' '30' '30' '30' '4' '5' 'edf'
+[808] PASS OK "8 coders edf #5" rc=0 189ms
+      cmd:  ./codexion '8' '4000' '10' '10' '10' '6' '0' 'edf'
+[809] PASS BURN "burnout 3 coders edf #5" rc=0 109ms
+      cmd:  ./codexion '3' '100' '200' '200' '200' '1' '0' 'edf'
+[810] PASS BURN "burnout 2 coders edf #5" rc=0 309ms
+      cmd:  ./codexion '2' '300' '200' '200' '200' '5' '0' 'edf'
+
+=============== RESUME ===============
+total=810 pass=810 fail=0
