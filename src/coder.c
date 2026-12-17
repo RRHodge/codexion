@@ -59,7 +59,7 @@ static int	reached_goal(t_coder *c)
 	int	done;
 
 	pthread_mutex_lock(&c->mutex);
-	done = (c->nb_compiles > c->sim->params.nb_compiles_required);
+	done = (c->nb_compiles >= c->sim->params.nb_compiles_required);
 	pthread_mutex_unlock(&c->mutex);
 	return (done);
 }

@@ -54,10 +54,40 @@ static int	claim_both(t_coder *c)
 	return (1);
 }
 
+static int	take_single_dongle(t_coder *c, long key)
+{
+	long	now;
+
+	pthread_mutex_lock(&c->first->mutex);
+	if (!heap_push(&c->first->queue, key, c->id))
+	{
+		pthread_mutex_unlock(&c->first->mutex);
+		return (0);
+	}
+	while (!is_stopped(c->sim))
+	{
+		now = get_time_ms();
+		if (dongle_is_ready(c, c->first, now))
+		{
+			heap_remove(&c->first->queue, c->id);
+			c->first->taken = 1;
+			pthread_mutex_unlock(&c->first->mutex);
+			return (1);
+		}
+		wait_on_dongle(c, c->first);
+		pthread_mutex_lock(&c->first->mutex);
+	}
+	heap_remove(&c->first->queue, c->id);
+	pthread_mutex_unlock(&c->first->mutex);
+	return (0);
+}
+
 int	dongles_take(t_coder *c, long key)
 {
 	long	now;
 
+	if (c->first == c->second)
+		return (take_single_dongle(c, key));
 	if (!push_requests(c, key))
 		return (0);
 	while (!is_stopped(c->sim))
