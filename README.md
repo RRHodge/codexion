@@ -159,6 +159,37 @@ Deadlocks occur when four specific Coffman conditions are simultaneously met. Co
 - Unprotected concurrent logging causes garbled output on stdout (e.g., `100 1 100 2 has taken a dongleis compiling`).
 - Every call to `printf` inside `log_status()` is guarded by `pthread_mutex_lock(&data->log_mutex)`, ensuring completely atomic and legible output logs.
 
+### 6. Known Limitation — Single Coder (`N = 1`): Non-Terminating Simulation
+With exactly one coder, the simulation detects the burnout but **never terminates**: the process hangs after printing the burnout line.
+
+Reproduction:
+```bash
+$ ./codexion 1 800 200 200 200 5 1 fifo
+801 1 burned out
+# ...the process never exits (killed only by `timeout`, exit code 124)
+```
+
+Root cause — dongle aliasing and self-deadlock:
+- With $N = 1$, the coder's left and right dongles are the same one: `left = 0`, `right = (0 + 1) % 1 = 0`, so `c->first == c->second == &dongles[0]`.
+- `push_requests()` then locks `first->mutex` and, immediately after, `second->mutex` — the same non-recursive `pthread_mutex_t` twice from the same thread. This is undefined behavior that self-deadlocks on Linux/glibc: the coder thread blocks forever inside `pthread_mutex_lock`.
+- The monitor still works correctly: it logs `801 1 burned out`, sets `simulation_ended`, and calls `wake_all()`. But a thread deadlocked on a mutex acquisition never reaches a wait point, so the broadcast cannot wake it.
+- `join_simulation()` then blocks forever on `pthread_join()` for the coder thread, and `main()` never returns.
+
+Why the burnout line may not even appear: stdout is line-buffered on a terminal but fully buffered when redirected or piped. Since the process never exits, the `printf` buffer is never flushed — run with `stdbuf -o0` to see the burnout line before the hang.
+
+Recommended fix (documented here, intentionally **not** applied to the code): short-circuit the acquisition path when both pointers alias, e.g. at the top of the dongle-request step in `coder_routine()`:
+
+```c
+if (c->first == c->second)
+{
+	while (!is_stopped(c->sim))
+		usleep(500);
+	return (0);
+}
+```
+
+A single coder can never compile anyway (one dongle available, two required), so the correct behavior is to wait until the monitor raises the burnout, then exit cleanly — which makes `pthread_join()` return and terminates the simulation.
+
 ---
 
 ## 5. Thread Synchronization Mechanisms
