@@ -34,6 +34,12 @@ static int	take_dongles(t_coder *c)
 {
 	long	key;
 
+	if (c->first == c->second)
+	{
+		while (!is_stopped(c->sim))
+			usleep(500);
+		return (0);
+	}
 	key = get_request_key(c);
 	if (!dongles_take(c, key))
 		return (0);

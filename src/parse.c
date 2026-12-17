@@ -61,7 +61,7 @@ static int	parse_numbers(char **argv, t_params *p)
 
 static int	check_ranges(t_params *p)
 {
-	if (p->nb_coders < 2 || p->time_to_burnout < 1)
+	if (p->nb_coders < 1 || p->time_to_burnout < 1)
 		return (0);
 	if (p->time_to_compile < 1)
 		return (0);

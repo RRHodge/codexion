@@ -326,9 +326,10 @@ done < "$TMP/bad"
 # ============================================================================
 section "4. Bornes et cas limites"
 t_run PARSE_ERR "0 coder" 0 1000 20 20 20 2 0 fifo
-t_run PARSE_ERR "1 coder (impossible: 1 seul dongle)" 1 1000 20 20 20 2 0 fifo
-t_run PARSE_ERR "1 coder edf" 1 1000 20 20 20 2 0 edf
-t_run PARSE_ERR "1 coder + 0 compile (erreur prioritaire)" 1 1000 20 20 20 0 0 fifo
+t_run BURN "1 coder (1 dongle, burnout propre)" 1 600 200 200 200 5 0 fifo
+t_run BURN "1 coder edf (1 dongle, burnout propre)" 1 600 200 200 200 5 0 edf
+t_run BURN "1 coder cooldown (jamais 2 dongles)" 1 500 100 100 100 5 50 fifo
+t_run NOTHING "1 coder + 0 compile (erreur prioritaire)" 1 1000 20 20 20 0 0 fifo
 t_run PARSE_ERR "time_to_burnout = 0" 5 0 20 20 20 2 0 fifo
 t_run PARSE_ERR "time_to_compile = 0" 5 1000 0 20 20 2 0 fifo
 t_run PARSE_ERR "tout a zero" 0 0 0 0 0 0 0 fifo
@@ -446,7 +447,7 @@ if [ "$VALGRIND" = "1" ]; then
 		for tool in "--leak-check=full --show-leak-kinds=all --errors-for-leak-kinds=all" "--tool=helgrind" "--tool=drd"; do
 			PREFIX="valgrind -q --error-exitcode=42 $tool"
 			t_run PARSE_ERR "vg parse -4" -4 600 200 200 200 5 0 edf
-			t_run PARSE_ERR "vg 1 coder" 1 600 200 200 200 5 0 fifo
+			t_run BURN "vg 1 coder (burnout propre)" 1 200 50 50 50 2 0 fifo
 			t_run PARSE_ERR "vg usage" 1 2 3
 			t_run NOTHING "vg 0 compile" 4 600 200 200 200 0 0 fifo
 			for s in fifo edf; do
