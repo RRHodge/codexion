@@ -6,7 +6,7 @@
 /*   By: rarabeto <rarabeto@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:10:17 by rarabeto          #+#    #+#             */
-/*   Updated: 2026/12/09 12:00:00 by rarabeto         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:22:56 by rarabeto         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,7 +59,7 @@ static int	reached_goal(t_coder *c)
 	int	done;
 
 	pthread_mutex_lock(&c->mutex);
-	done = (c->nb_compiles >= c->sim->params.nb_compiles_required);
+	done = (c->nb_compiles > c->sim->params.nb_compiles_required);
 	pthread_mutex_unlock(&c->mutex);
 	return (done);
 }

@@ -6,7 +6,7 @@
 /*   By: rarabeto <rarabeto@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:13:23 by rarabeto          #+#    #+#             */
-/*   Updated: 2026/12/09 12:00:00 by rarabeto         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:22:17 by rarabeto         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,7 +26,7 @@ static int	find_burnout(t_sim *sim)
 		nb = sim->coders[i].nb_compiles;
 		pthread_mutex_unlock(&sim->coders[i].mutex);
 		if (nb < sim->params.nb_compiles_required
-			&& get_time_ms() - last >= sim->params.time_to_burnout)
+			&& get_time_ms() - last > sim->params.time_to_burnout)
 			return (sim->coders[i].id);
 		i++;
 	}
