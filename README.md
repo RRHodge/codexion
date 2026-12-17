@@ -159,6 +159,29 @@ Deadlocks occur when four specific Coffman conditions are simultaneously met. Co
 - Unprotected concurrent logging causes garbled output on stdout (e.g., `100 1 100 2 has taken a dongleis compiling`).
 - Every call to `printf` inside `log_status()` is guarded by `pthread_mutex_lock(&data->log_mutex)`, ensuring completely atomic and legible output logs.
 
+### 6. Single Coder (`N = 1`): Dongle Aliasing & Feasibility Rules
+With exactly one coder, its left and right dongles are the same one: `left = 0`, `right = (0 + 1) % 1 = 0`, so `c->first == c->second == &dongles[0]`. A naive acquisition path would lock the same non-recursive mutex twice from the same thread and self-deadlock.
+
+**Handled behavior**: when both pointers alias, `dongles_take()` short-circuits to a single-dongle path — one heap push, one claim (`taken = 1`), one unlock. The unique dongle acts as both hands, so the coder compiles, and the simulation terminates cleanly when the compile target is reached (the monitor's `all_done()` sets the stop flag).
+
+Feasibility for `N = 1` — the compile cycle is:
+$$T_{\text{cycle}} = T_{\text{compile}} + T_{\text{cooldown}} + T_{\text{debug}} + T_{\text{refactor}}$$
+
+Because each compile start resets the burnout clock, no burnout occurs as long as $T_{\text{cycle}} \le T_{\text{burnout}}$ (the strict `>` comparison in the monitor makes an exact equality survive — e.g. `1 600 200 200 200 10 400 fifo`: cycle 200 + 400 = 600 = `time_to_burnout`, compile starts every 600 ms, never exceeded). If $T_{\text{cycle}} > T_{\text{burnout}}$, the coder burns out at the deadline and the program exits cleanly.
+
+```bash
+$ ./codexion 1 600 200 200 200 10 400 fifo
+# 10 compiles, starts at 0, 600, 1200, ..., clean exit (no burnout)
+$ ./codexion 1 300 200 200 200 10 400 fifo
+# cycle 800 > 300: burnout at ~301, clean exit
+```
+
+Feasibility for `N = 2`: both coders need the same two dongles, so compilations are strictly serialized and each dongle cycle costs $T_{\text{compile}} + T_{\text{cooldown}}$ per slot. Each coder therefore restarts only every $2 \times (T_{\text{compile}} + T_{\text{cooldown}})$:
+
+$$T_{\text{burnout}} \ge 2 \times (T_{\text{compile}} + T_{\text{cooldown}}) \quad \text{(plus margin)}$$
+
+For example `2 600 200 200 200 10 400 fifo` is **mathematically infeasible** (1200 ms real interval > 600 ms deadline: coder 2 takes the dongles at 600 while coder 1 hits its deadline and burns out at ~601), while `2 1300 200 200 200 10 400 fifo` completes cleanly.
+
 ---
 
 ## 5. Thread Synchronization Mechanisms
@@ -241,7 +264,7 @@ The codebase was validated using automated test scripts, static analysis, and me
 # Test 3: Unavoidable burnout verification (Must log burnout within 10ms)
 ./codexion 3 500 500 200 200 7 1 fifo
 
-# Test 4: Single coder edge case (1 coder, 1 dongle -> Cannot compile)
+# Test 4: Single coder edge case (1 coder, 1 dongle -> compiles with its unique dongle)
 ./codexion 1 800 200 200 200 5 1 fifo
 ```
 
