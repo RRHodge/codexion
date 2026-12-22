@@ -47,6 +47,9 @@ static int	claim_both(t_coder *c)
 {
 	heap_remove(&c->first->queue, c->id);
 	heap_remove(&c->second->queue, c->id);
+	pthread_mutex_lock(&c->mutex);
+	c->last_compile_start = get_time_ms();
+	pthread_mutex_unlock(&c->mutex);
 	c->first->taken = 1;
 	c->second->taken = 1;
 	pthread_mutex_unlock(&c->second->mutex);
@@ -70,6 +73,9 @@ static int	take_single_dongle(t_coder *c, long key)
 		if (dongle_is_ready(c, c->first, now))
 		{
 			heap_remove(&c->first->queue, c->id);
+			pthread_mutex_lock(&c->mutex);
+			c->last_compile_start = now;
+			pthread_mutex_unlock(&c->mutex);
 			c->first->taken = 1;
 			pthread_mutex_unlock(&c->first->mutex);
 			return (1);
