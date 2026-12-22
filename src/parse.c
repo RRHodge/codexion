@@ -6,7 +6,7 @@
 /*   By: rarabeto <rarabeto@student.42antananarivo  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 20:13:05 by rarabeto          #+#    #+#             */
-/*   Updated: 2026/12/09 12:00:00 by rarabeto         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:32:18 by rarabeto         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,7 +61,7 @@ static int	parse_numbers(char **argv, t_params *p)
 
 static int	check_ranges(t_params *p)
 {
-	if (p->nb_coders < 2 || p->time_to_burnout < 1)
+	if (p->nb_coders < 1 || p->time_to_burnout < 1)
 		return (0);
 	if (p->time_to_compile < 1)
 		return (0);
